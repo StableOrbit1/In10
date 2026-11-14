@@ -325,7 +325,8 @@
                 <div><span class="text-slate-400">Service:</span> Google Firebase (Cloud Firestore)</div>
                 <div><span class="text-slate-400">Project ID:</span> <span id="diagProject" class="text-emerald-400">Checking...</span></div>
                 <div><span class="text-slate-400">App ID:</span> <span id="diagAppId" class="text-blue-400">Checking...</span></div>
-                <div><span class="text-slate-400">User UID:</span> <span id="diagUid" class="text-purple-400">Not signed in</span></div>
+                <div><span class="text-slate-400">Auth / Session:</span> <span id="diagUid" class="text-purple-400">Connecting...</span></div>
+                <div><span class="text-slate-400">Firestore Status:</span> <span id="diagFirestoreState" class="text-amber-300">Waiting...</span></div>
                 <div><span class="text-slate-400">Firestore Path:</span> <span id="diagPath" class="text-amber-300 break-all">...</span></div>
                 <div><span class="text-slate-400">Last Status/Error:</span> <span id="diagError" class="text-red-400 break-words">None</span></div>
                 
@@ -334,13 +335,14 @@
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
                         Test / Load Firebase Config JSON (Optional)
                     </label>
-                    <textarea id="manualConfigInput" rows="4" class="w-full p-2 rounded bg-slate-800 border border-slate-700 text-xs font-mono text-slate-100 focus:outline-none focus:border-blue-500" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}'></textarea>
+                    <textarea id="manualConfigInput" rows="3" class="w-full p-2 rounded bg-slate-800 border border-slate-700 text-xs font-mono text-slate-100 focus:outline-none focus:border-blue-500" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}'></textarea>
                     <p class="text-[11px] text-slate-400 mt-1">
-                        For permanent hosting on GitHub Pages, paste your keys into <code class="text-amber-300">CUSTOM_FIREBASE_CONFIG</code> in <code class="text-amber-300">index.html</code>.
+                        If Firestore shows <code class="text-red-400">permission-denied</code>, open Firebase Console (<code class="text-emerald-400">anon-5693a</code>) → <strong>Firestore Database → Rules</strong> and set <code class="text-amber-300">allow read, write: if true;</code> (or enable <strong>Anonymous Auth</strong>).
                     </p>
                 </div>
             </div>
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end gap-2">
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-between items-center gap-2">
+                <button id="testWriteBtn" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors">Test Cloud Write</button>
                 <button id="retryAuthBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors">Apply & Retry Connection</button>
             </div>
         </div>
@@ -373,6 +375,7 @@
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'habit-tracker-default';
         let firebaseConfig = null;
         let lastDiagError = 'None';
+        let firestoreConnState = 'Initializing...';
 
         try {
             if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
@@ -753,6 +756,7 @@
 
             connectionStatusBtn.addEventListener('click', openDiagnostics);
             closeDiagModalBtn.addEventListener('click', () => diagModal.classList.add('hidden'));
+            document.getElementById('testWriteBtn').addEventListener('click', testFirestoreWrite);
             retryAuthBtn.addEventListener('click', () => {
                 const rawInput = document.getElementById('manualConfigInput').value.trim();
                 if (rawInput) {
@@ -768,7 +772,6 @@
                         return;
                     }
                 }
-                diagModal.classList.add('hidden');
                 connectToFirebase();
             });
 
@@ -791,16 +794,34 @@
                 connectionStatus.classList.add('text-slate-500');
                 statusDot.classList.add('bg-amber-400', 'animate-pulse');
             }
+            refreshDiagnosticsUI();
+        }
+
+        function refreshDiagnosticsUI() {
+            const projEl = document.getElementById('diagProject');
+            if (!projEl) return;
+            projEl.textContent = firebaseConfig?.projectId || 'Not found';
+            document.getElementById('diagAppId').textContent = appId;
+            document.getElementById('diagUid').textContent = currentUser
+                ? `${currentUser.uid}${currentUser.authMode ? ` (${currentUser.authMode})` : ''}`
+                : 'Authenticating...';
+            const fsEl = document.getElementById('diagFirestoreState');
+            if (fsEl) fsEl.textContent = firestoreConnState;
+            const uidPart = currentUser ? currentUser.uid : 'default-user';
+            document.getElementById('diagPath').textContent = `/artifacts/${appId}/users/${uidPart}/monthly_habits/${getMonthKey(currentYear, currentMonth)}`;
+            document.getElementById('diagError').textContent = lastDiagError;
         }
 
         async function connectToFirebase() {
             if (!firebaseConfig) {
                 lastDiagError = "Global __firebase_config is undefined in this environment.";
+                firestoreConnState = "No Config";
                 setStatusUI('error', 'Config Missing (Click for info)');
                 showError("Database configuration is missing.");
                 return;
             }
 
+            firestoreConnState = "Connecting to Auth & Firestore...";
             setStatusUI('connecting', 'Connecting to database...');
 
             try {
@@ -809,54 +830,99 @@
                     auth = getAuth(app);
                     db = getFirestore(app);
 
-                    // Register listener BEFORE calling sign-in to prevent race conditions
                     onAuthStateChanged(auth, (user) => {
                         if (user) {
                             currentUser = user;
                             lastDiagError = 'None';
-                            setStatusUI('connected', `Cloud Synced • ${user.uid}`);
+                            firestoreConnState = 'Auth Verified • Syncing Firestore...';
+                            setStatusUI('connected', `Cloud Synced • ${user.uid.slice(0, 8)}`);
                             loadMonthData(currentYear, currentMonth);
                             loadFitnessState();
                         }
                     });
                 }
 
-                // Perform authentication and capture the returned user immediately
+                // Race Firebase Auth against a 3.5s timeout so iOS Safari IndexedDB or disabled Auth
+                // never leaves the app stuck on "Connecting to database..."
                 authPromise = (async () => {
-                    if (initialAuthToken) {
-                        try {
-                            const cred = await signInWithCustomToken(auth, initialAuthToken);
-                            return cred.user;
-                        } catch (tokenError) {
-                            console.warn("Custom token rejected, signing in anonymously:", tokenError);
+                    const timeoutPromise = new Promise((_, reject) =>
+                        setTimeout(() => reject({ code: 'auth/timeout', message: 'Auth handshake timed out after 3.5s' }), 3500)
+                    );
+
+                    const signInTask = (async () => {
+                        if (initialAuthToken) {
+                            try {
+                                const cred = await signInWithCustomToken(auth, initialAuthToken);
+                                return cred.user;
+                            } catch (tokenError) {
+                                const cred = await signInAnonymously(auth);
+                                return cred.user;
+                            }
+                        } else {
                             const cred = await signInAnonymously(auth);
                             return cred.user;
                         }
-                    } else {
-                        const cred = await signInAnonymously(auth);
-                        return cred.user;
+                    })();
+
+                    try {
+                        return await Promise.race([signInTask, timeoutPromise]);
+                    } catch (authErr) {
+                        console.warn("Firebase Auth unavailable or timed out; connecting directly to Firestore:", authErr);
+                        let hint = "";
+                        if (authErr.code === 'auth/operation-not-allowed' || authErr.code === 'auth/configuration-not-found' || authErr.code === 'auth/admin-restricted-operation') {
+                            hint = " (Anonymous Auth is not enabled in Firebase Console; using direct Firestore path 'default-user')";
+                        } else if (authErr.code === 'auth/unauthorized-domain') {
+                            hint = " (Add stableorbit1.github.io to Authorized Domains in Firebase Auth; using direct Firestore path 'default-user')";
+                        } else if (authErr.code === 'auth/timeout') {
+                            hint = " (Auth timed out; using direct Firestore path 'default-user')";
+                        }
+                        lastDiagError = `${authErr.code || 'Auth Notice'}: ${authErr.message}${hint}`;
+                        const fallbackUid = auth?.currentUser?.uid || 'default-user';
+                        return {
+                            uid: fallbackUid,
+                            authMode: 'direct-firestore'
+                        };
                     }
                 })();
 
                 const user = await authPromise;
                 if (user) {
                     currentUser = user;
-                    setStatusUI('connected', `Cloud Synced • ${user.uid}`);
+                    firestoreConnState = 'Connected (Listening for snapshots)';
+                    setStatusUI('connected', `Cloud Synced • ${firebaseConfig.projectId}`);
                     loadMonthData(currentYear, currentMonth);
                     loadFitnessState();
                 }
 
             } catch (error) {
                 console.error("Critical Firebase Error:", error);
-                let hint = "";
-                if (error.code === 'auth/operation-not-allowed' || error.code === 'auth/admin-restricted-operation') {
-                    hint = " → Enable 'Anonymous' sign-in in Firebase Console > Authentication > Sign-in method.";
-                } else if (error.code === 'auth/unauthorized-domain') {
-                    hint = " → Add 'stableorbit1.github.io' in Firebase Console > Authentication > Settings > Authorized domains.";
-                }
-                lastDiagError = `${error.code || 'Error'}: ${error.message}${hint}`;
+                lastDiagError = `${error.code || 'Error'}: ${error.message}`;
+                firestoreConnState = 'Failed';
                 setStatusUI('error', 'Connection Failed (Click to diagnose)');
                 showError("Database Error: " + (error.code || error.message));
+            }
+        }
+
+        async function testFirestoreWrite() {
+            const btn = document.getElementById('testWriteBtn');
+            btn.textContent = 'Testing...';
+            btn.disabled = true;
+            try {
+                const user = await ensureAuthenticated();
+                if (!user || !db) throw new Error("Database instance not ready");
+                const testRef = doc(db, 'artifacts', appId, 'users', user.uid, 'fitness_data', 'connection_test');
+                await setDoc(testRef, { lastTested: Date.now(), status: 'ok' }, { merge: true });
+                firestoreConnState = 'Verified Read/Write OK ✓';
+                lastDiagError = 'None (Cloud Write Test Succeeded!)';
+                setStatusUI('connected', `Cloud Verified • ${firebaseConfig.projectId}`);
+            } catch (err) {
+                firestoreConnState = `Write Failed (${err.code || 'Error'})`;
+                lastDiagError = `Write Error (${err.code || 'Error'}): ${err.message}`;
+                setStatusUI('error', 'Firestore Blocked (Click for info)');
+            } finally {
+                btn.textContent = 'Test Cloud Write';
+                btn.disabled = false;
+                refreshDiagnosticsUI();
             }
         }
 
@@ -877,12 +943,7 @@
         }
 
         function openDiagnostics() {
-            document.getElementById('diagProject').textContent = firebaseConfig?.projectId || 'Not found';
-            document.getElementById('diagAppId').textContent = appId;
-            document.getElementById('diagUid').textContent = currentUser ? currentUser.uid : 'Not signed in';
-            const uidPart = currentUser ? currentUser.uid : '{userId}';
-            document.getElementById('diagPath').textContent = `/artifacts/${appId}/users/${uidPart}/monthly_habits/${getMonthKey(currentYear, currentMonth)}`;
-            document.getElementById('diagError').textContent = lastDiagError;
+            refreshDiagnosticsUI();
             diagModal.classList.remove('hidden');
             diagModal.classList.add('flex');
         }
@@ -1510,6 +1571,8 @@
             
             // Path adhering to RULE 2 & 3: simple query, auth checked above, error callback provided
             unsubscribeSnapshot = onSnapshot(docRef, (docSnap) => {
+                firestoreConnState = 'Live Sync Active ✓';
+                setStatusUI('connected', `Cloud Synced • ${firebaseConfig.projectId}`);
                 if (docSnap.exists()) {
                     monthData = docSnap.data();
                 } else {
@@ -1523,7 +1586,13 @@
                 }
             }, (error) => {
                 console.error("Snapshot Error:", error);
-                lastDiagError = `Firestore Read Error (${error.code}): ${error.message}`;
+                firestoreConnState = `Blocked (${error.code || 'Error'})`;
+                let ruleHint = "";
+                if (error.code === 'permission-denied') {
+                    ruleHint = " → In Firebase Console (anon-5693a) > Firestore Database > Rules, allow read/write.";
+                }
+                lastDiagError = `Firestore Read Error (${error.code}): ${error.message}${ruleHint}`;
+                setStatusUI('error', 'Firestore Rules Blocked (Click for info)');
                 showError("Error syncing data: " + (error.code || error.message));
             });
         }
