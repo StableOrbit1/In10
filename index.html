@@ -109,8 +109,8 @@
                             <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-orange-500 text-white rounded-full" id="recommendedBadge">Up Next in Cycle</span>
                             <span class="text-xs text-slate-300" id="lastWorkoutText">Loading history...</span>
                         </div>
-                        <h2 class="text-xl font-extrabold mt-1.5" id="activeWorkoutTitle">Workout A: Push (Chest, Shoulders, Triceps)</h2>
-                        <p class="text-xs text-slate-300 mt-0.5">GoodLife Commercial Setup • Compound First + Hypertrophy Supersets</p>
+                        <h2 class="text-xl font-extrabold mt-1.5" id="activeWorkoutTitle">Push A: Quads, Chest, Triceps & Shoulders</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">Fitbod 4-Day Push-Pull Split • Trains Every Major Muscle Group 2×/Week</p>
                     </div>
                     <button id="completeWorkoutBtn" class="w-full sm:w-auto px-5 py-3 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -129,31 +129,31 @@
                         <button id="stopTimerBtn" class="text-xs text-red-500 hover:underline hidden">Reset</button>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
-                        <button data-sec="60" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">60s (Superset)</button>
-                        <button data-sec="90" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">90s (Accessory)</button>
-                        <button data-sec="150" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">2.5m (Heavy)</button>
+                        <button data-sec="60" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">60s (Isolation)</button>
+                        <button data-sec="90" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">90s (10–15 Reps)</button>
+                        <button data-sec="150" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">2.5m (5–10 Reps)</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 3-Workout Selector Tabs -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="workoutSelectorContainer">
+            <!-- 4-Day Push/Pull Selector Tabs -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="workoutSelectorContainer">
                 <!-- Populated by JS -->
             </div>
 
-            <!-- Science & Best Practices Bar -->
+            <!-- Fitbod 4-Day Split Schedule & Volume Guide -->
             <div class="bg-blue-50/80 border border-blue-100 rounded-xl p-4 flex flex-wrap gap-y-2 gap-x-6 text-xs text-blue-900">
                 <div class="flex items-center gap-1.5">
-                    <span class="font-bold bg-blue-600 text-white px-1.5 py-0.5 rounded">RPE 8</span>
-                    <span>Leave 1–2 good reps in the tank (0–1 on final isolation set).</span>
+                    <span class="font-bold bg-blue-600 text-white px-1.5 py-0.5 rounded">Weekdays Split</span>
+                    <span>Mon: Push A • Tue: Pull A • Wed: Off • Thu: Push B • Fri: Pull B • Sat/Sun: Off</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-bold bg-purple-600 text-white px-1.5 py-0.5 rounded">Superset (B1+B2)</span>
-                    <span>Perform B1 then immediately B2 with minimal rest; rest 60–90s after both.</span>
+                    <span class="font-bold bg-purple-600 text-white px-1.5 py-0.5 rounded">Max Recovery Split</span>
+                    <span>Mon: Push A • Wed: Pull A • Fri: Push B • Sat: Pull B (Tue/Thu/Sun Off)</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-bold bg-emerald-600 text-white px-1.5 py-0.5 rounded">Double Progression</span>
-                    <span>Hit the top of the rep range for all sets before adding 5–10 lbs next session.</span>
+                    <span class="font-bold bg-emerald-600 text-white px-1.5 py-0.5 rounded">2×/Week Volume</span>
+                    <span>~16 weekly sets for Quads, Chest, Back & Hams; ~8 direct sets for Arms & Delts.</span>
                 </div>
             </div>
 
@@ -401,251 +401,334 @@
             { id: 'social', name: 'Social Connection', icon: '🤝', color: 'bg-pink-500', textCol: 'text-pink-600', ring: 'ring-pink-500' }
         ];
 
-        // 3-Workout Push / Pull / Legs Cycle tailored for GoodLife Fitness
+        // Fitbod 4-Day Push-Pull Workout Routine (Muscle & Strength Split)
+        // Source: https://fitbod.me/blog/4-day-push-pull-workout/
         const WORKOUT_CYCLE = [
             {
-                id: 'push',
-                code: 'Workout A',
-                name: 'Push (Chest, Shoulders & Triceps)',
-                shortName: 'Push Day',
+                id: 'push_a',
+                code: 'Day 1 • Push A',
+                name: 'Push Day Workout A (Quads, Chest, Triceps, Shoulders)',
+                shortName: 'Push A',
                 badgeColor: 'bg-orange-500',
-                focus: 'Horizontal & Vertical Pressing + Tricep / Lateral Delt Supersets',
+                focus: 'Heavier Strength & Hypertrophy Push (5–10 Rep Compounds + Delts/Triceps)',
                 exercises: [
                     {
-                        id: 'incline_press',
+                        id: 'front_squat',
                         order: '1',
-                        type: 'Primary Compound',
-                        name: 'Incline Dumbbell or Barbell Bench Press',
-                        goodlifeSwap: 'Busy bench? Use Hammer Strength Iso-Lateral Incline Press',
-                        sets: 3,
-                        repRange: '6–8',
-                        rpe: 'RPE 8',
+                        type: 'Primary Compound • Quads',
+                        name: 'Front Squat',
+                        goodlifeSwap: 'GoodLife Squat Rack (Cross-Arm or Clean Grip) or Smith Front Squat',
+                        sets: 5,
+                        repRange: '5–10',
+                        rpe: 'Heavy Compound',
                         restSec: 150,
-                        cues: '30° bench angle. Lower with a 2-second control to upper chest, drive explosively.'
+                        cues: 'Prioritizes quad development while sparing the lower back for Pull days. Squat deep and stay as upright as possible.'
                     },
                     {
-                        id: 'shoulder_press',
+                        id: 'barbell_bench_press',
                         order: '2',
-                        type: 'Secondary Compound',
-                        name: 'Seated Dumbbell or Machine Shoulder Press',
-                        goodlifeSwap: 'Life Fitness Shoulder Press or Landmine Press',
+                        type: 'Primary Compound • Chest',
+                        name: 'Barbell Bench Press',
+                        goodlifeSwap: 'Flat Dumbbell Bench Press or Hammer Strength Flat Press',
+                        sets: 5,
+                        repRange: '5–10',
+                        rpe: 'Heavy Compound',
+                        restSec: 150,
+                        cues: 'Targets chest, anterior delts, and triceps. Lower under control to chest without bouncing.'
+                    },
+                    {
+                        id: 'hack_squat_or_leg_press',
+                        order: '3',
+                        type: 'Secondary Compound • Quads',
+                        name: 'Hack Squat or Leg Press',
+                        goodlifeSwap: 'Linear Hack Squat or 45° Plate-Loaded Leg Press',
                         sets: 3,
-                        repRange: '8–10',
-                        rpe: 'RPE 8',
+                        repRange: '5–10',
+                        rpe: 'Deep ROM',
                         restSec: 120,
-                        cues: 'Keep ribs tucked and core braced. Press slightly in front of the face (scapular plane).'
+                        cues: 'Go as deep as possible for maximal knee flexion. Use slow eccentrics and drive with your quads, not your hips.'
                     },
                     {
-                        id: 'pec_deck',
-                        order: 'B1',
-                        type: 'Superset B (Pair with B2)',
-                        name: 'Life Fitness Pec Deck Fly (or Cable Fly)',
-                        goodlifeSwap: 'Dual Adjustable Pulley Mid-Chest Cable Fly',
+                        id: 'dips',
+                        order: '4',
+                        type: 'Secondary Compound • Triceps & Chest',
+                        name: 'Dips',
+                        goodlifeSwap: 'Assisted Dip Machine or Parallel Bars (add weight belt if needed)',
                         sets: 3,
-                        repRange: '10–12',
-                        rpe: 'RPE 8.5',
-                        restSec: 0,
-                        cues: 'Pause 1 second at peak contraction. Move immediately to B2.'
+                        repRange: '5–10',
+                        rpe: 'Full ROM',
+                        restSec: 120,
+                        cues: 'Go all the way down to recruit chest and triceps fully, and press smoothly to lockout without using momentum.'
                     },
                     {
-                        id: 'tricep_pushdown',
-                        order: 'B2',
-                        type: 'Superset B (After B1)',
-                        name: 'Cable Rope Tricep Pushdown',
-                        goodlifeSwap: 'V-Bar Pushdown or Assisted Dip Machine',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 9',
+                        id: 'dumbbell_lateral_raise',
+                        order: '5',
+                        type: 'Isolation • Lateral Delts',
+                        name: 'Dumbbell Lateral Raise',
+                        goodlifeSwap: 'Single-Arm Cable Lateral Raise or Life Fitness Lateral Raise Machine',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Controlled',
                         restSec: 75,
-                        cues: 'Pin elbows to ribs. Spread the rope apart at the bottom and rest 75s.'
+                        cues: 'Targets the lateral head of the shoulders after heavy pressing. Raise smoothly, pause briefly at the top, and lower slowly.'
                     },
                     {
-                        id: 'lateral_raise',
-                        order: 'C1',
-                        type: 'Superset C (Pair with C2)',
-                        name: 'Dumbbell or Cable Lateral Raises',
-                        goodlifeSwap: 'Life Fitness Lateral Raise Machine',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 9',
-                        restSec: 0,
-                        cues: 'Lead with your elbows, raising out to the walls rather than shrugging up.'
-                    },
-                    {
-                        id: 'overhead_tricep',
-                        order: 'C2',
-                        type: 'Superset C (After C1)',
-                        name: 'Overhead Cable Rope Tricep Extension',
-                        goodlifeSwap: 'EZ-Bar Skullcrushers or Dumbbell Overhead Extension',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 9',
+                        id: 'cable_tricep_pushdown',
+                        order: '6',
+                        type: 'Isolation • Triceps',
+                        name: 'Cable Tricep Pushdown',
+                        goodlifeSwap: 'Cable Rope or Straight-Bar Pushdown',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Strict Form',
                         restSec: 75,
-                        cues: 'Emphasizes the long head of the triceps in a stretched position.'
+                        cues: 'Direct tricep volume without taxing shoulders or chest. Keep elbows tucked and avoid hunching forward as you press down.'
                     }
                 ]
             },
             {
-                id: 'pull',
-                code: 'Workout B',
-                name: 'Pull (Back, Rear Delts & Biceps)',
-                shortName: 'Pull Day',
+                id: 'pull_a',
+                code: 'Day 2 • Pull A',
+                name: 'Pull Day Workout A (Back, Hamstrings, Biceps, Glutes)',
+                shortName: 'Pull A',
                 badgeColor: 'bg-blue-600',
-                focus: 'Vertical Pull + Horizontal Row + Posterior Chain & Arm Supersets',
+                focus: 'Heavier Strength & Hypertrophy Pull (Vertical Pull, RDL, Rows & Glutes)',
                 exercises: [
                     {
                         id: 'lat_pulldown',
                         order: '1',
-                        type: 'Primary Compound',
-                        name: 'Wide or Mag-Grip Lat Pulldown (or Pull-Ups)',
-                        goodlifeSwap: 'Assisted Pull-Up Station or Hammer Strength High Row',
-                        sets: 3,
-                        repRange: '8–10',
-                        rpe: 'RPE 8',
+                        type: 'Primary Compound • Lats & Biceps',
+                        name: 'Lat Pulldown',
+                        goodlifeSwap: 'Wide Overhand or Underhand Cable Lat Pulldown',
+                        sets: 4,
+                        repRange: '5–10',
+                        rpe: 'Heavy Compound',
                         restSec: 120,
-                        cues: 'Depress shoulders first, drive elbows down toward your hips. Control the stretch.'
+                        cues: 'Try alternating between overhand and underhand grips across your weekly vertical pulls for a fuller range of motion.'
                     },
                     {
-                        id: 'chest_supported_row',
+                        id: 'romanian_deadlift',
                         order: '2',
-                        type: 'Secondary Compound',
-                        name: 'Chest-Supported Row or Seated Cable Row',
-                        goodlifeSwap: 'Hammer Strength Iso-Lateral Row or 1-Arm Dumbbell Row',
-                        sets: 3,
-                        repRange: '8–10',
-                        rpe: 'RPE 8',
+                        type: 'Primary Compound • Hamstrings & Glutes',
+                        name: 'Romanian Deadlift',
+                        goodlifeSwap: 'Barbell RDL or Heavy Dumbbell RDL',
+                        sets: 4,
+                        repRange: '5–10',
+                        rpe: 'Heavy Hinge',
+                        restSec: 150,
+                        cues: 'Keep knees slightly bent and shins perpendicular to the floor. Lower slowly with a flat back until you feel a strong hamstring stretch.'
+                    },
+                    {
+                        id: 'lying_hamstrings_curl',
+                        order: '3',
+                        type: 'Isolation • Lower Hamstrings',
+                        name: 'Lying Hamstrings Curl',
+                        goodlifeSwap: 'Life Fitness Prone Lying Leg Curl Machine',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Strict Control',
+                        restSec: 75,
+                        cues: 'Targets the lower hamstrings near the knee joint. Keep hips pressed into the pad and control the lowering phase.'
+                    },
+                    {
+                        id: 'machine_row',
+                        order: '4',
+                        type: 'Secondary Compound • Mid-Back',
+                        name: 'Machine Row',
+                        goodlifeSwap: 'Hammer Strength Iso-Lateral Row or Chest-Supported Incline DB Row',
+                        sets: 4,
+                        repRange: '5–10',
+                        rpe: 'Chest Supported',
                         restSec: 120,
-                        cues: 'Squeeze shoulder blades together at the back; let protraction stretch the mid-back.'
+                        cues: 'Use any supported row machine to overload your back heavily without fatiguing your lower back after RDLs.'
                     },
                     {
-                        id: 'face_pulls',
-                        order: 'B1',
-                        type: 'Superset B (Pair with B2)',
-                        name: 'High-Pulley Cable Rope Face Pulls',
-                        goodlifeSwap: 'Reverse Pec Deck (Rear Delt Machine)',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 8.5',
-                        restSec: 0,
-                        cues: 'Pull rope toward forehead while externally rotating thumbs backward.'
+                        id: 'close_grip_ez_bar_curl',
+                        order: '5',
+                        type: 'Isolation • Biceps',
+                        name: 'Close-Grip EZ-Bar Curl',
+                        goodlifeSwap: 'Pre-Loaded EZ-Bar or Cable EZ-Bar Curl',
+                        sets: 4,
+                        repRange: '5–10',
+                        rpe: 'Heavy Curl',
+                        restSec: 90,
+                        cues: 'Keep elbows pinned at your sides and curl smoothly without swinging your torso.'
                     },
                     {
-                        id: 'incline_curl',
-                        order: 'B2',
-                        type: 'Superset B (After B1)',
-                        name: 'Incline Dumbbell Curl (or Bayesian Cable Curl)',
-                        goodlifeSwap: 'EZ-Bar Preacher Curl Bench',
-                        sets: 3,
-                        repRange: '10–12',
-                        rpe: 'RPE 9',
-                        restSec: 75,
-                        cues: 'Keep elbows behind torso for a deep long-head bicep stretch.'
-                    },
-                    {
-                        id: 'straight_arm_pulldown',
-                        order: 'C1',
-                        type: 'Superset C (Pair with C2)',
-                        name: 'Straight-Arm Cable Lat Pulldown',
-                        goodlifeSwap: 'Dumbbell Pullover on Bench',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 8.5',
-                        restSec: 0,
-                        cues: 'Slight bend in elbows, sweep the bar/rope in an arc down to your thighs.'
-                    },
-                    {
-                        id: 'hammer_curl',
-                        order: 'C2',
-                        type: 'Superset C (After C1)',
-                        name: 'Cable Rope or Dumbbell Hammer Curls',
-                        goodlifeSwap: 'Cross-Body Dumbbell Hammer Curls',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 9',
-                        restSec: 75,
-                        cues: 'Neutral grip targets the brachialis and forearms.'
+                        id: 'hip_thrust',
+                        order: '6',
+                        type: 'Compound • Glutes',
+                        name: 'Barbell or Dumbbell Hip Thrust',
+                        goodlifeSwap: 'Glute Drive Machine or Barbell + Bench Pad Setup',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Glute Focus',
+                        restSec: 90,
+                        cues: 'Drive through your heels to full hip extension, squeeze glutes hard for 1 second at the top, and avoid overarching your lower back.'
                     }
                 ]
             },
             {
-                id: 'legs',
-                code: 'Workout C',
-                name: 'Legs & Core (Quads, Hamstrings, Glutes & Abs)',
-                shortName: 'Legs & Core',
-                badgeColor: 'bg-emerald-600',
-                focus: 'Squat Pattern + Hinge Pattern + Antagonist Leg & Core Supersets',
+                id: 'push_b',
+                code: 'Day 3 • Push B',
+                name: 'Push Day Workout B (Quads, Chest, Shoulders, Triceps)',
+                shortName: 'Push B',
+                badgeColor: 'bg-amber-500',
+                focus: 'Higher-Rep Hypertrophy Push (10–20 Reps for Quads, Upper Chest & Delts)',
                 exercises: [
                     {
-                        id: 'squat_or_press',
+                        id: 'hack_squat_b',
                         order: '1',
-                        type: 'Primary Compound',
-                        name: 'Barbell Squat, Hack Squat, or 45° Leg Press',
-                        goodlifeSwap: 'GoodLife Squat Rack, Linear Hack Squat, or Pendulum/45° Leg Press',
-                        sets: 3,
-                        repRange: '6–8',
-                        rpe: 'RPE 8',
-                        restSec: 150,
-                        cues: 'Place feet shoulder-width. Achieve full knee flexion without lower back rounding.'
-                    },
-                    {
-                        id: 'rdl',
-                        order: '2',
-                        type: 'Secondary Compound',
-                        name: 'Barbell or Dumbbell Romanian Deadlift (RDL)',
-                        goodlifeSwap: '45° Back Extension (Glute/Ham Focus) holding Plate',
-                        sets: 3,
-                        repRange: '8–10',
-                        rpe: 'RPE 8',
+                        type: 'Primary Compound • Quads',
+                        name: 'Hack Squat',
+                        goodlifeSwap: 'Linear Hack Squat, V-Squat, or Close-Stance Leg Press',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Hypertrophy',
                         restSec: 120,
-                        cues: 'Push hips straight back like closing a car door. Stop mid-shin when hips stop moving back.'
+                        cues: 'Higher-rep quad overload. Sink deep with controlled knee flexion and maintain constant tension.'
                     },
                     {
-                        id: 'leg_curl',
-                        order: 'B1',
-                        type: 'Antagonist Superset B (Pair with B2)',
-                        name: 'Seated or Lying Leg Curl Machine',
-                        goodlifeSwap: 'Life Fitness Seated Leg Curl (lean slightly forward for stretch)',
-                        sets: 3,
-                        repRange: '10–12',
-                        rpe: 'RPE 9',
-                        restSec: 0,
-                        cues: 'Doing hamstrings right before quads warms up the knee joint and boosts quad output.'
+                        id: 'barbell_incline_bench',
+                        order: '2',
+                        type: 'Primary Compound • Upper Chest',
+                        name: 'Barbell Incline Bench Press',
+                        goodlifeSwap: 'Incline Dumbbell Press or Hammer Strength Incline Press',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Hypertrophy',
+                        restSec: 120,
+                        cues: 'Targets the upper pectoral fibers and front delts. Lower under control to upper chest and press smoothly.'
                     },
                     {
                         id: 'leg_extension',
-                        order: 'B2',
-                        type: 'Antagonist Superset B (After B1)',
-                        name: 'Leg Extension Machine',
-                        goodlifeSwap: 'Goblet Walking Lunges or Bulgarian Split Squats',
-                        sets: 3,
-                        repRange: '10–12',
-                        rpe: 'RPE 9',
+                        order: '3',
+                        type: 'Isolation • Quads',
+                        name: 'Leg Extension',
+                        goodlifeSwap: 'Life Fitness Seated Leg Extension Machine',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Peak Squeeze',
+                        restSec: 75,
+                        cues: 'Isolates the quadriceps (including rectus femoris). Pause briefly at full extension and lower with control.'
+                    },
+                    {
+                        id: 'dumbbell_fly',
+                        order: '4',
+                        type: 'Isolation • Chest',
+                        name: 'Dumbbell Fly',
+                        goodlifeSwap: 'Flat/Incline Dumbbell Fly or Pec Deck Machine',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Deep Stretch',
+                        restSec: 75,
+                        cues: 'Maintain a slight bend in your elbows, open wide for a deep chest stretch, and bring weights together smoothly.'
+                    },
+                    {
+                        id: 'dumbbell_shoulder_press',
+                        order: '5',
+                        type: 'Secondary Compound • Shoulders',
+                        name: 'Dumbbell Shoulder Press',
+                        goodlifeSwap: 'Seated Dumbbell Press or Life Fitness Shoulder Press Machine',
+                        sets: 4,
+                        repRange: '15–20',
+                        rpe: 'High-Rep Burn',
                         restSec: 90,
-                        cues: 'Pause 1 full second at the top of each rep. Control the descent.'
+                        cues: 'Keep ribs down and core braced as you press overhead. Use a manageable weight to hit 15–20 clean reps.'
                     },
                     {
-                        id: 'calf_raise',
-                        order: 'C1',
-                        type: 'Superset C (Pair with C2)',
-                        name: 'Standing Calf Raise or Leg Press Calf Press',
-                        goodlifeSwap: 'Seated Calf Raise Machine',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 9',
-                        restSec: 0,
-                        cues: '2-second pause in the bottom stretch; avoid bouncing out of the bottom.'
+                        id: 'cable_overhead_tricep_ext',
+                        order: '6',
+                        type: 'Isolation • Triceps (Long Head)',
+                        name: 'Cable Rope Overhead Triceps Extension',
+                        goodlifeSwap: 'High/Low Pulley Rope Extension or Overhead Dumbbell Extension',
+                        sets: 4,
+                        repRange: '15–20',
+                        rpe: 'Stretched Position',
+                        restSec: 75,
+                        cues: 'Emphasizes the long head of the triceps through a deep overhead stretch. Keep elbows steady and extend fully.'
+                    }
+                ]
+            },
+            {
+                id: 'pull_b',
+                code: 'Day 4 • Pull B',
+                name: 'Pull Day Workout B (Back, Hamstrings, Biceps, Glutes)',
+                shortName: 'Pull B',
+                badgeColor: 'bg-emerald-600',
+                focus: 'Higher-Rep Hypertrophy Pull (Pull-Ups, Good Mornings, Rows & Lunges)',
+                exercises: [
+                    {
+                        id: 'assisted_wide_pullup',
+                        order: '1',
+                        type: 'Primary Compound • Lats',
+                        name: 'Assisted Wide Grip Pull Up',
+                        goodlifeSwap: 'GoodLife Assisted Pull-Up Machine (or Bodyweight Pull-Ups)',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Strict Lats',
+                        restSec: 120,
+                        cues: 'The assisted machine prevents swinging and maximizes strict lat engagement. Pull chest toward bar and lower fully.'
                     },
                     {
-                        id: 'core_crunch',
-                        order: 'C2',
-                        type: 'Superset C (After C1)',
-                        name: 'Kneeling Cable Crunch or Hanging Leg Raise',
-                        goodlifeSwap: 'Captain’s Chair Leg Raise or Ab Crunch Machine',
+                        id: 'good_morning',
+                        order: '2',
+                        type: 'Primary Compound • Hamstrings & Erectors',
+                        name: 'Good Morning',
+                        goodlifeSwap: 'Barbell Good Morning in Rack or 45° Back Extension',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Hip Hinge',
+                        restSec: 120,
+                        cues: 'Keep knees softly bent and spine braced neutral. Push hips straight back until torso is near parallel, then drive hips forward.'
+                    },
+                    {
+                        id: 'bent_over_barbell_row',
+                        order: '3',
+                        type: 'Secondary Compound • Upper/Mid Back',
+                        name: 'Bent Over Barbell Row',
+                        goodlifeSwap: 'Pendlay Row, T-Bar Row, or Seated Cable Row',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Compound Row',
+                        restSec: 120,
+                        cues: 'Hinge to ~45°, brace core, and row the bar toward your lower chest/upper abs while squeezing your shoulder blades.'
+                    },
+                    {
+                        id: 'seated_leg_curl',
+                        order: '4',
+                        type: 'Isolation • Hamstrings',
+                        name: 'Seated Leg Curl',
+                        goodlifeSwap: 'Life Fitness Seated Leg Curl Machine',
+                        sets: 4,
+                        repRange: '15–20',
+                        rpe: 'Lengthened Stretch',
+                        restSec: 75,
+                        cues: 'Trains the hamstrings from a hip-flexed position to complement Lying Curls on Pull A. Lock the lap pad snugly.'
+                    },
+                    {
+                        id: 'hammer_curl',
+                        order: '5',
+                        type: 'Isolation • Biceps & Brachialis',
+                        name: 'Hammer Curl',
+                        goodlifeSwap: 'Dumbbell Hammer Curl or Cable Rope Hammer Curl',
+                        sets: 4,
+                        repRange: '10–15',
+                        rpe: 'Neutral Grip',
+                        restSec: 75,
+                        cues: 'Neutral palms-facing grip targets the brachialis, biceps, and forearms. Control the descent on every rep.'
+                    },
+                    {
+                        id: 'walking_lunge',
+                        order: '6',
+                        type: 'Compound Finisher • Glutes & Legs',
+                        name: 'Walking Lunge',
+                        goodlifeSwap: 'Turf Lane Dumbbell Walking Lunges or Bulgarian Split Squats',
                         sets: 3,
-                        repRange: '12–15',
-                        rpe: 'RPE 9',
-                        restSec: 60,
-                        cues: 'Curl your ribs toward your pelvis rather than hinging only at the hips.'
+                        repRange: '20–30 steps',
+                        rpe: '10–15/leg',
+                        restSec: 90,
+                        cues: 'Take controlled strides (10–15 steps per leg) keeping torso tall and driving up through the front heel to hammer glutes and hamstrings.'
                     }
                 ]
             }
@@ -664,8 +747,8 @@
         let myChart = null; // Chart.js instance
 
         // Fitness State
-        let activeWorkoutId = 'push';
-        let recommendedWorkoutId = 'push';
+        let activeWorkoutId = 'push_a';
+        let recommendedWorkoutId = 'push_a';
         let fitnessState = {
             lastWorkoutId: null,
             lastWorkoutDate: null,
@@ -985,9 +1068,10 @@
         }
 
         function computeNextWorkout(lastId) {
-            if (!lastId) return 'push';
-            const order = ['push', 'pull', 'legs'];
+            const order = WORKOUT_CYCLE.map(w => w.id);
+            if (!lastId) return order[0];
             const idx = order.indexOf(lastId);
+            if (idx === -1) return order[0];
             return order[(idx + 1) % order.length];
         }
 
@@ -1123,10 +1207,10 @@
                 const lastW = WORKOUT_CYCLE.find(w => w.id === fitnessState.lastWorkoutId);
                 lastTextEl.textContent = `Last completed: ${lastW ? lastW.shortName : fitnessState.lastWorkoutId} on ${fitnessState.lastWorkoutDate}`;
             } else {
-                lastTextEl.textContent = 'Start with Workout A (Push) to kick off your cycle';
+                lastTextEl.textContent = 'Start with Push A to begin your 4-day Push-Pull cycle';
             }
 
-            // Render 3-Workout Cycle Selector Cards
+            // Render 4-Workout Cycle Selector Cards
             selectorContainer.innerHTML = WORKOUT_CYCLE.map(w => {
                 const isSelected = w.id === activeWorkoutId;
                 const isRec = w.id === recommendedWorkoutId;
@@ -1182,6 +1266,7 @@
                 }
 
                 let setRowsHTML = '';
+                const repUnit = ex.repRange.toLowerCase().includes('step') ? 'steps' : 'reps';
                 for (let s = 0; s < ex.sets; s++) {
                     const prevWeight = savedSets[s]?.weight ?? '';
                     const prevReps = savedSets[s]?.reps ?? '';
@@ -1203,8 +1288,8 @@
                                 <div class="relative">
                                     <input type="number" inputmode="numeric" placeholder="${ex.repRange}" value="${prevReps}"
                                         data-ex="${ex.id}" data-set="${s}" data-field="reps"
-                                        class="fitness-input w-full text-sm font-semibold bg-white border border-slate-200 rounded-md py-1.5 pl-2.5 pr-9 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                    <span class="absolute right-2 top-2 text-[10px] text-slate-400">reps</span>
+                                        class="fitness-input w-full text-sm font-semibold bg-white border border-slate-200 rounded-md py-1.5 pl-2.5 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <span class="absolute right-2 top-2 text-[10px] text-slate-400">${repUnit}</span>
                                 </div>
                             </div>
                             <div class="col-span-2 flex justify-end">
@@ -1279,7 +1364,8 @@
         }
 
         function getWorkoutTypeCounts() {
-            const counts = { push: 0, pull: 0, legs: 0 };
+            const counts = {};
+            WORKOUT_CYCLE.forEach(w => { counts[w.id] = 0; });
             fitnessState.workoutHistory.forEach(session => {
                 if (counts[session.workoutId] !== undefined) {
                     counts[session.workoutId]++;
