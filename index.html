@@ -65,6 +65,17 @@
             </div>
         </header>
 
+        <!-- Month Navigation (Calendar View) -->
+        <div id="monthNav" class="flex items-center justify-between sm:justify-center gap-4 mb-4 bg-white p-2 rounded-xl shadow-sm border border-slate-200 self-center w-full sm:w-auto">
+            <button id="prevMonth" class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 hover:text-slate-900 transition-colors" aria-label="Previous Month">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <h2 id="monthYearDisplay" class="text-lg font-bold text-slate-800 min-w-[160px] text-center"></h2>
+            <button id="nextMonth" class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 hover:text-slate-900 transition-colors" aria-label="Next Month">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </div>
+
         <!-- Main Calendar View -->
         <main id="calendarView" class="flex-grow flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <!-- Day Names -->
@@ -1083,66 +1094,74 @@
         // --- Initialization ---
         async function init() {
             // 1. Always bind UI & render skeleton FIRST so the interface never locks up
-            renderLegend();
-            renderCalendarSkeleton();
-            buildTogglesUI();
+            try {
+                renderLegend();
+                renderCalendarSkeleton();
+                buildTogglesUI();
 
-            prevMonthBtn.addEventListener('click', () => changeMonth(-1));
-            nextMonthBtn.addEventListener('click', () => changeMonth(1));
-            closeModalBtn.addEventListener('click', closeDayModal);
-            dayModal.addEventListener('click', (e) => { if (e.target === dayModal) closeDayModal(); });
-            
-            tabCalendar.addEventListener('click', () => switchTab('calendar'));
-            tabFitness.addEventListener('click', () => switchTab('fitness'));
-            tabReports.addEventListener('click', () => switchTab('reports'));
-            tabYearReview.addEventListener('click', () => switchTab('yearReview'));
+                if (prevMonthBtn) prevMonthBtn.addEventListener('click', () => changeMonth(-1));
+                if (nextMonthBtn) nextMonthBtn.addEventListener('click', () => changeMonth(1));
+                closeModalBtn.addEventListener('click', closeDayModal);
+                dayModal.addEventListener('click', (e) => { if (e.target === dayModal) closeDayModal(); });
+                
+                tabCalendar.addEventListener('click', () => switchTab('calendar'));
+                tabFitness.addEventListener('click', () => switchTab('fitness'));
+                tabReports.addEventListener('click', () => switchTab('reports'));
+                tabYearReview.addEventListener('click', () => switchTab('yearReview'));
 
-            const yearSelectorEl = document.getElementById('yearReviewSelector');
-            if (yearSelectorEl) {
-                yearSelectorEl.addEventListener('change', (e) => {
-                    selectedReviewYear = e.target.value;
-                    renderYearReviewUI();
-                });
-            }
-
-            // Fitness listeners
-            document.getElementById('completeWorkoutBtn').addEventListener('click', completeCurrentWorkout);
-            document.getElementById('stopTimerBtn').addEventListener('click', stopRestTimer);
-            document.querySelectorAll('.timer-preset-btn').forEach(btn => {
-                btn.addEventListener('click', () => startRestTimer(parseInt(btn.dataset.sec)));
-            });
-            populateExerciseFilterDropdown();
-            document.getElementById('exerciseHistoryFilter').addEventListener('change', (e) => {
-                selectedHistoryExerciseId = e.target.value;
-                renderWorkoutHistorySection();
-            });
-            renderFitnessUI();
-
-            inputMentalHealth.addEventListener('input', (e) => {
-                mentalHealthVal.textContent = `${e.target.value}/10`;
-            });
-            inputMentalHealth.addEventListener('change', (e) => saveCheckinData('mentalHealth', parseInt(e.target.value)));
-            inputWeight.addEventListener('change', (e) => saveCheckinData('weight', parseFloat(e.target.value)));
-
-            connectionStatusBtn.addEventListener('click', openDiagnostics);
-            closeDiagModalBtn.addEventListener('click', () => diagModal.classList.add('hidden'));
-            document.getElementById('testWriteBtn').addEventListener('click', testFirestoreWrite);
-            retryAuthBtn.addEventListener('click', () => {
-                const rawInput = document.getElementById('manualConfigInput').value.trim();
-                if (rawInput) {
-                    try {
-                        const parsed = JSON.parse(rawInput);
-                        if (parsed && parsed.projectId) {
-                            firebaseConfig = parsed;
-                            app = null; // Reset app instance so it initializes with new config
-                        }
-                    } catch (err) {
-                        showError("Invalid JSON format in config box.");
-                        return;
-                    }
+                const yearSelectorEl = document.getElementById('yearReviewSelector');
+                if (yearSelectorEl) {
+                    yearSelectorEl.addEventListener('change', (e) => {
+                        selectedReviewYear = e.target.value;
+                        renderYearReviewUI();
+                    });
                 }
-                connectToFirebase();
-            });
+
+                // Fitness listeners
+                document.getElementById('completeWorkoutBtn').addEventListener('click', completeCurrentWorkout);
+                document.getElementById('stopTimerBtn').addEventListener('click', stopRestTimer);
+                document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+                    btn.addEventListener('click', () => startRestTimer(parseInt(btn.dataset.sec)));
+                });
+                populateExerciseFilterDropdown();
+                document.getElementById('exerciseHistoryFilter').addEventListener('change', (e) => {
+                    selectedHistoryExerciseId = e.target.value;
+                    renderWorkoutHistorySection();
+                });
+                renderFitnessUI();
+
+                inputMentalHealth.addEventListener('input', (e) => {
+                    mentalHealthVal.textContent = `${e.target.value}/10`;
+                });
+                inputMentalHealth.addEventListener('change', (e) => saveCheckinData('mentalHealth', parseInt(e.target.value)));
+                inputWeight.addEventListener('change', (e) => saveCheckinData('weight', parseFloat(e.target.value)));
+
+                connectionStatusBtn.addEventListener('click', openDiagnostics);
+                closeDiagModalBtn.addEventListener('click', () => {
+                    diagModal.classList.add('hidden');
+                    diagModal.classList.remove('flex');
+                });
+                document.getElementById('testWriteBtn').addEventListener('click', testFirestoreWrite);
+                retryAuthBtn.addEventListener('click', () => {
+                    const rawInput = document.getElementById('manualConfigInput').value.trim();
+                    if (rawInput) {
+                        try {
+                            const parsed = JSON.parse(rawInput);
+                            if (parsed && parsed.projectId) {
+                                firebaseConfig = parsed;
+                                app = null; // Reset app instance so it initializes with new config
+                            }
+                        } catch (err) {
+                            showError("Invalid JSON format in config box.");
+                            return;
+                        }
+                    }
+                    connectToFirebase();
+                });
+            } catch (uiErr) {
+                console.error("UI Initialization Error:", uiErr);
+                showError("UI Initialization Error: " + uiErr.message);
+            }
 
             // 2. Connect to Firebase
             await connectToFirebase();
