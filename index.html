@@ -59,9 +59,6 @@
                     <span>🏋️</span> Fitness
                 </button>
                 <button id="tabReports" class="px-3 sm:px-4 py-2 text-sm font-semibold rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition-all">Reports</button>
-                <button id="tabYearReview" class="px-3 sm:px-4 py-2 text-sm font-semibold rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition-all flex items-center gap-1.5">
-                    <span>🏆</span> Year in Review
-                </button>
             </div>
         </header>
 
@@ -112,8 +109,8 @@
                             <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-orange-500 text-white rounded-full" id="recommendedBadge">Up Next in Cycle</span>
                             <span class="text-xs text-slate-300" id="lastWorkoutText">Loading history...</span>
                         </div>
-                        <h2 class="text-xl font-extrabold mt-1.5" id="activeWorkoutTitle">Push A: Quads, Chest & Triceps Specialization</h2>
-                        <p class="text-xs text-slate-300 mt-0.5">High-Volume 4-Day Push-Pull • Non-Competing & Antagonist Supersets (~60–70 min)</p>
+                        <h2 class="text-xl font-extrabold mt-1.5" id="activeWorkoutTitle">Push A: Quads, Chest, Triceps & Shoulders</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">Fitbod 4-Day Push-Pull Routine • Every major muscle group trained 2× per week</p>
                     </div>
                     <button id="completeWorkoutBtn" class="w-full sm:w-auto px-5 py-3 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -132,8 +129,8 @@
                         <button id="stopTimerBtn" class="text-xs text-red-500 hover:underline hidden">Reset</button>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
-                        <button data-sec="30" class="timer-preset-btn py-1.5 px-2 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg text-xs font-bold transition-colors">30s (B1→B2)</button>
-                        <button data-sec="90" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">90s (Post-Pair)</button>
+                        <button data-sec="60" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">60s (Iso)</button>
+                        <button data-sec="90" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">90s (Mod)</button>
                         <button data-sec="150" class="timer-preset-btn py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors">2.5m (Heavy)</button>
                     </div>
                 </div>
@@ -144,32 +141,14 @@
                 <!-- Populated by JS -->
             </div>
 
-            <!-- Science-Backed Specialization & Volume Blueprint -->
-            <div class="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 border border-indigo-100 rounded-2xl p-4 sm:p-5 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-900 flex items-center gap-2">
-                        <span>🧬</span> Specialization Blueprint: Arms, Chest, Quads & Glutes
-                    </h3>
-                    <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-                        <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">Chest: 19 sets/wk</span>
-                        <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Quads: 19+ sets/wk</span>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Glutes: 22 sets/wk</span>
-                        <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Arms: 16 Bi / 16 Tri sets/wk</span>
-                    </div>
+            <!-- Weekly Split Overview -->
+            <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-xs text-slate-700 flex flex-col sm:flex-row justify-between gap-3">
+                <div>
+                    <span class="font-bold text-blue-900">Recommended Weekly Schedule:</span>
+                    <span> Mon (Push A) • Tue (Pull A) • Wed (Off) • Thu (Push B) • Fri (Pull B)</span>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
-                    <div class="bg-white/80 rounded-xl p-3 border border-indigo-100/80">
-                        <div class="font-bold text-indigo-900 mb-1">1. Non-Competing & Antagonist Supersets</div>
-                        Pair upper + lower or biceps + triceps (`B1/B2`, `C1/C2`, `D1/D2`). Take a <strong>20–30s breath-catch</strong> between exercises and <strong>90s</strong> after the pair so local muscles recover 100% without losing strength.
-                    </div>
-                    <div class="bg-white/80 rounded-xl p-3 border border-indigo-100/80">
-                        <div class="font-bold text-purple-900 mb-1">2. Stretch-Mediated Hypertrophy</div>
-                        Prioritize deep stretches (overhead tricep extensions, behind-back curls, deep squats, flyes). On your <strong>final set of isolations</strong>, add 4–6 controlled <strong>lengthened partials</strong> past full-ROM failure.
-                    </div>
-                    <div class="bg-white/80 rounded-xl p-3 border border-indigo-100/80">
-                        <div class="font-bold text-emerald-900 mb-1">3. Intensity & Progression (RIR)</div>
-                        Leave <strong>1–2 reps in reserve (RIR)</strong> on heavy compounds and push to <strong>0–1 RIR</strong> on supersets. Once you hit the top of the rep range on all sets, increase weight by 5–10 lbs.
-                    </div>
+                <div class="text-blue-800 font-semibold shrink-0">
+                    ~16 sets/wk Large Muscles • ~8 sets/wk Small Muscles
                 </div>
             </div>
 
@@ -271,147 +250,6 @@
                     </div>
                 </div>
             </div>
-        </main>
-
-        <!-- Year in Review View -->
-        <main id="yearReviewView" class="hidden flex-grow flex flex-col gap-6 fade-in">
-            
-            <!-- Hero Header & Year Filter -->
-            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 relative z-10">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold uppercase tracking-wider mb-2">
-                            <span>🏆</span> Annual Training Volume & Forecast
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="yearReviewHeading">2026 Year in Review</h2>
-                        <p class="text-sm text-slate-300 mt-1">Your logged reps, total weight moved per workout, and 200-day annual projection.</p>
-                    </div>
-                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm p-1.5 rounded-xl border border-white/15">
-                        <label for="yearReviewSelector" class="text-xs font-semibold text-slate-300 pl-2">Period:</label>
-                        <select id="yearReviewSelector" class="bg-slate-900/90 text-white text-sm font-bold rounded-lg px-3 py-1.5 border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400">
-                            <!-- Populated by JS -->
-                        </select>
-                    </div>
-                </div>
-
-                <!-- 200-Day Goal Progress Bar -->
-                <div class="mt-6 pt-5 border-t border-white/10">
-                    <div class="flex justify-between items-end text-xs mb-2">
-                        <span class="font-semibold text-slate-300">Progress Toward 200 Workouts / Year</span>
-                        <span class="font-bold text-emerald-300" id="yrGoalProgressText">0 / 200 workouts (0%)</span>
-                    </div>
-                    <div class="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
-                        <div id="yrGoalProgressBar" class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Actual Totals Summary Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Workouts Logged</div>
-                    <div class="text-3xl font-extrabold text-slate-900 mt-1" id="yrTotalWorkouts">0</div>
-                    <div class="text-xs text-slate-500 mt-1" id="yrTotalSetsText">0 total sets recorded</div>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                    <div class="text-xs font-bold uppercase tracking-wider text-blue-500">Total Reps Done</div>
-                    <div class="text-3xl font-extrabold text-slate-900 mt-1" id="yrTotalReps">0</div>
-                    <div class="text-xs font-semibold text-blue-600 mt-1" id="yrAvgRepsText">Avg: 0 reps / workout</div>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Total Weight Moved</div>
-                    <div class="text-3xl font-extrabold text-slate-900 mt-1" id="yrTotalWeight">0 <span class="text-base font-bold text-slate-400">lbs</span></div>
-                    <div class="text-xs font-semibold text-emerald-600 mt-1" id="yrAvgWeightText">Avg: 0 lbs / workout (0.0 tons total)</div>
-                </div>
-            </div>
-
-            <!-- 200 Days / Year Forecast Card -->
-            <div class="bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border border-emerald-200 rounded-2xl p-6 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider">
-                            200 Workouts / Year Forecast
-                        </span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mt-1.5">If You Train 200 Days This Year...</h3>
-                    </div>
-                    <p class="text-xs text-slate-600 bg-white/80 px-3 py-1.5 rounded-lg border border-emerald-200/80" id="yrForecastBasis">
-                        Projected using your per-workout averages × 200 days
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Forecasted Weight Moved -->
-                    <div class="bg-white rounded-xl p-5 border border-emerald-100 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Projected Annual Weight Moved</div>
-                            <div class="flex items-baseline gap-2 mt-2 flex-wrap">
-                                <span class="text-3xl sm:text-4xl font-extrabold text-slate-900" id="yrForecastWeight">0</span>
-                                <span class="text-base font-bold text-slate-500">lbs</span>
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800" id="yrForecastTons">0.0 tons</span>
-                            </div>
-                            <div class="text-xs text-slate-500 mt-2 font-mono" id="yrForecastWeightFormula">0 lbs/workout × 200 workouts</div>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-teal-800 flex items-center gap-2" id="yrForecastFunComparison">
-                            <span>🚀</span> Log a workout to calculate your annual tonnage!
-                        </div>
-                    </div>
-
-                    <!-- Forecasted Reps -->
-                    <div class="bg-white rounded-xl p-5 border border-blue-100 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Projected Annual Reps Done</div>
-                            <div class="flex items-baseline gap-2 mt-2 flex-wrap">
-                                <span class="text-3xl sm:text-4xl font-extrabold text-slate-900" id="yrForecastReps">0</span>
-                                <span class="text-base font-bold text-slate-500">reps</span>
-                            </div>
-                            <div class="text-xs text-slate-500 mt-2 font-mono" id="yrForecastRepsFormula">0 reps/workout × 200 workouts</div>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-blue-800 flex items-center gap-2" id="yrForecastRepsPace">
-                            <span>⚡</span> Averages ~3.8 workouts per week to hit 200 days/year.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Per-Workout Volume & Reps Chart -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800">Weight Moved & Reps Per Workout</h3>
-                        <p class="text-xs text-slate-500">Chronological view of total lbs lifted and total reps completed in each session</p>
-                    </div>
-                </div>
-                <div class="w-full h-72">
-                    <canvas id="yearReviewChart"></canvas>
-                </div>
-            </div>
-
-            <!-- Breakdown: Per Workout Type & Individual Sessions -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Averages by Workout Type -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                    <h3 class="text-base font-bold text-slate-800 mb-1">Averages by Workout Split</h3>
-                    <p class="text-xs text-slate-500 mb-4">Average reps & weight moved per workout type</p>
-                    <div id="yrSplitAverages" class="space-y-3">
-                        <!-- JS populated -->
-                    </div>
-                </div>
-
-                <!-- Per-Workout Session Log -->
-                <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-800">Per-Workout Volume Breakdown</h3>
-                            <p class="text-xs text-slate-500">Exact reps done and total weight moved for every logged workout</p>
-                        </div>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600" id="yrSessionCountBadge">0 Sessions</span>
-                    </div>
-                    <div id="yrWorkoutBreakdownList" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1">
-                        <!-- JS populated -->
-                    </div>
-                </div>
-            </div>
-
         </main>
     </div>
 
@@ -558,462 +396,333 @@
             { id: 'social', name: 'Social Connection', icon: '🤝', color: 'bg-pink-500', textCol: 'text-pink-600', ring: 'ring-pink-500' }
         ];
 
-        // Science-Backed 4-Day Push-Pull Specialization Routine (Arms, Chest, Quads & Glutes)
-        // Built on Fitbod's 4-Day Push-Pull foundation + Non-Competing & Antagonist Supersets for High-Density Hypertrophy
+        // Fitbod 4-Day Push-Pull Workout Routine (Muscle & Strength)
         const WORKOUT_CYCLE = [
             {
                 id: 'push_a',
                 code: 'Day 1 • Push A',
-                name: 'Push A: Heavy Quads, Chest & Triceps Volume',
+                name: 'Push A: Quads, Chest, Triceps & Shoulders',
                 shortName: 'Push A',
                 badgeColor: 'bg-orange-500',
-                focus: '8 Quad Sets • 11 Chest Sets • 8 Direct Tricep Sets • 4 Side Delt Sets',
+                focus: 'Front Squat • Bench Press • Hack/Leg Press • Dips • Lateral Raise • Pushdown',
                 exercises: [
                     {
                         id: 'front_squat',
                         order: '1',
-                        type: 'Primary Compound • Quads',
+                        type: 'Compound • Quadriceps',
                         name: 'Front Squat',
                         goodlifeSwap: 'GoodLife Squat Rack (Cross-Arm/Clean Grip) or Smith Front Squat',
-                        sets: 4,
-                        repRange: '6–10',
-                        rpe: '1–2 RIR • Straight Sets',
+                        sets: 5,
+                        repRange: '5–10',
+                        rpe: 'RPE 8',
                         restSec: 150,
-                        supersetNote: 'Straight sets • Rest 2.5 min',
-                        cues: 'Stay upright and sink into deep knee flexion to maximize quad stretch while sparing your lower back for Pull A.'
+                        cues: 'Focus on squatting low and staying as upright as possible to maximize quad development while limiting lower-back fatigue.'
                     },
                     {
                         id: 'barbell_bench_press',
                         order: '2',
-                        type: 'Primary Compound • Chest',
+                        type: 'Compound • Chest, Front Delts & Triceps',
                         name: 'Barbell Bench Press',
                         goodlifeSwap: 'Flat Dumbbell Bench Press or Hammer Strength Flat Press',
-                        sets: 4,
-                        repRange: '6–10',
-                        rpe: '1–2 RIR • Straight Sets',
+                        sets: 5,
+                        repRange: '5–10',
+                        rpe: 'RPE 8',
                         restSec: 150,
-                        supersetNote: 'Straight sets • Rest 2.5 min',
-                        cues: 'Retract shoulder blades, lower under a 2–3s eccentric, pause briefly at the stretched chest position without bouncing.'
+                        cues: 'Lower the bar under control and pause softly on your chest without bouncing.'
                     },
                     {
                         id: 'hack_squat_or_leg_press',
-                        order: 'B1',
-                        type: 'Non-Competing Superset • Quads',
-                        name: 'Hack Squat or 45° Leg Press',
-                        goodlifeSwap: 'Linear Hack Squat or 45° Plate-Loaded Leg Press (low foot placement)',
-                        sets: 4,
-                        repRange: '8–12',
-                        rpe: '1 RIR • Deep ROM',
-                        restSec: 30,
-                        supersetNote: 'Pair B (Upper/Lower) • 30s breath-catch → go to B2',
-                        cues: 'Feet low on platform for maximum knee flexion. Lower slowly until calves touch hamstrings. Quads rest fully during B2.'
+                        order: '3',
+                        type: 'Compound • Quadriceps',
+                        name: 'Hack Squat or Leg Press',
+                        goodlifeSwap: 'Linear Hack Squat or 45° Plate-Loaded Leg Press',
+                        sets: 3,
+                        repRange: '5–10',
+                        rpe: 'RPE 8–9',
+                        restSec: 120,
+                        cues: 'Use full range of motion and slow eccentrics, allowing deep knee flexion to load the quads.'
                     },
                     {
                         id: 'dips',
-                        order: 'B2',
-                        type: 'Non-Competing Superset • Chest & Triceps',
-                        name: 'Weighted or Assisted Chest Dips',
-                        goodlifeSwap: 'Assisted Dip Machine or Parallel Bars (slight forward torso lean)',
-                        sets: 4,
-                        repRange: '8–12',
-                        rpe: '1 RIR • Full Stretch',
-                        restSec: 90,
-                        supersetNote: 'Finish Pair B • Rest 90s before next B1',
-                        cues: 'Lean torso slightly forward and sink deep into a strong pec stretch before pressing up smoothly without momentum.'
-                    },
-                    {
-                        id: 'pec_deck_flye',
-                        order: 'C1',
-                        type: 'Non-Competing Superset • Chest Stretch',
-                        name: 'Pec Deck or Seated Cable Flye',
-                        goodlifeSwap: 'Life Fitness Pec Fly Machine or Dual Cable Chest Flye',
+                        order: '4',
+                        type: 'Compound • Triceps & Chest',
+                        name: 'Dips',
+                        goodlifeSwap: 'GoodLife Assisted Dip Machine or Parallel Bars',
                         sets: 3,
-                        repRange: '12–15',
-                        rpe: '0–1 RIR + Stretch Partials',
-                        restSec: 20,
-                        supersetNote: 'Pair C (Chest + Long-Head Triceps) • 20s → go to C2',
-                        cues: 'Zero tricep involvement here so C2 stays fresh! Pause 1s in the deep stretch. On Set 3, finish with 5 lengthened partials.'
-                    },
-                    {
-                        id: 'cable_overhead_tricep_ext',
-                        order: 'C2',
-                        type: 'Non-Competing Superset • Triceps (Long Head)',
-                        name: 'Cable Rope Overhead Triceps Extension',
-                        goodlifeSwap: 'High/Low Pulley Rope Overhead Extension or Single-Arm Cable Overhead',
-                        sets: 4,
-                        repRange: '10–15',
-                        rpe: '0–1 RIR • Stretch-Mediated',
-                        restSec: 75,
-                        supersetNote: 'Finish Pair C • Rest 75s (do 4th set solo after C1 finishes)',
-                        cues: 'Research (Maeo et al.) shows overhead extensions grow the tricep long head ~40% more than pushdowns alone. Let forearms stretch fully behind head.'
+                        repRange: '5–10',
+                        rpe: 'RPE 8–9',
+                        restSec: 90,
+                        cues: 'Go all the way down and all the way up under control without using momentum.'
                     },
                     {
                         id: 'dumbbell_lateral_raise',
-                        order: 'D1',
-                        type: 'Non-Competing Superset • Lateral Delts',
+                        order: '5',
+                        type: 'Isolation • Lateral Deltoids',
                         name: 'Dumbbell Lateral Raise',
-                        goodlifeSwap: 'Single-Arm Cable Lateral Raise or Life Fitness Lateral Raise Machine',
+                        goodlifeSwap: 'Cable Lateral Raise or Life Fitness Lateral Raise Machine',
                         sets: 4,
-                        repRange: '12–15',
-                        rpe: '0–1 RIR • Strict',
-                        restSec: 15,
-                        supersetNote: 'Pair D (Delts + Triceps) • 15s → go to D2',
-                        cues: 'Sweep dumbbells out wide (slightly forward in the scapular plane), pause briefly at shoulder height, and control the descent.'
+                        repRange: '10–15',
+                        rpe: 'RPE 9',
+                        restSec: 60,
+                        cues: 'Raise arms smoothly without shoulder discomfort, pause briefly at the top, and lower slowly.'
                     },
                     {
                         id: 'cable_tricep_pushdown',
-                        order: 'D2',
-                        type: 'Non-Competing Superset • Triceps (Lateral Head)',
+                        order: '6',
+                        type: 'Isolation • Triceps',
                         name: 'Cable Tricep Pushdown',
-                        goodlifeSwap: 'Dual Rope or Straight-Bar Cable Pushdown',
+                        goodlifeSwap: 'Rope or Straight-Bar Cable Pushdown',
                         sets: 4,
                         repRange: '10–15',
-                        rpe: '0 RIR • Lockout Squeeze',
-                        restSec: 75,
-                        supersetNote: 'Finish Pair D • Rest 75s before next D1',
-                        cues: 'Pin elbows to ribs, extend to full lockout, and resist hunching over. Hits the lateral & medial tricep heads to complete arm volume.'
+                        rpe: 'RPE 9',
+                        restSec: 60,
+                        cues: 'Use strict form—keep elbows pinned to your sides and avoid hunching forward as you press down.'
                     }
                 ]
             },
             {
                 id: 'pull_a',
                 code: 'Day 2 • Pull A',
-                name: 'Pull A: Heavy Glutes, Back, Hamstrings & Biceps',
+                name: 'Pull A: Back, Hamstrings, Biceps & Glutes',
                 shortName: 'Pull A',
                 badgeColor: 'bg-blue-600',
-                focus: '11 Glute Sets • 8 Back Sets • 8 Hamstring Sets • 8 Direct Bicep Sets',
+                focus: 'Lat Pulldown • RDL • Lying Leg Curl • Machine Row • EZ-Bar Curl • Hip Thrust',
                 exercises: [
                     {
                         id: 'lat_pulldown',
                         order: '1',
-                        type: 'Primary Compound • Lats & Biceps',
+                        type: 'Compound • Lats & Biceps',
                         name: 'Lat Pulldown',
-                        goodlifeSwap: 'Wide Overhand or Neutral-Grip Cable Lat Pulldown',
+                        goodlifeSwap: 'Overhand or Underhand Cable Lat Pulldown',
                         sets: 4,
-                        repRange: '6–10',
-                        rpe: '1–2 RIR • Straight Sets',
+                        repRange: '5–10',
+                        rpe: 'RPE 8',
                         restSec: 120,
-                        supersetNote: 'Straight sets • Rest 2 min',
-                        cues: 'Drive elbows straight down toward your hips, pause at the collarbone, and let shoulders stretch all the way up on each rep.'
+                        cues: 'Pull elbows down toward your hips with a full stretch at the top; alternate overhand and underhand grips across the week.'
                     },
                     {
                         id: 'romanian_deadlift',
                         order: '2',
-                        type: 'Primary Compound • Glutes & Hamstrings',
+                        type: 'Compound • Hamstrings, Glutes & Back',
                         name: 'Romanian Deadlift',
-                        goodlifeSwap: 'Barbell RDL or Heavy Dumbbell RDL (use lifting straps if grip limits)',
+                        goodlifeSwap: 'Barbell RDL or Heavy Dumbbell RDL',
                         sets: 4,
-                        repRange: '6–10',
-                        rpe: '1–2 RIR • Lengthened Hinge',
+                        repRange: '5–10',
+                        rpe: 'RPE 8',
                         restSec: 150,
-                        supersetNote: 'Straight sets • Rest 2.5 min',
-                        cues: 'Soft knee bend, push hips straight back until hamstrings and glutes hit maximal stretch, then drive hips through forcefully.'
-                    },
-                    {
-                        id: 'hip_thrust',
-                        order: 'B1',
-                        type: 'Non-Competing Superset • Glutes (Shortened)',
-                        name: 'Barbell or Machine Hip Thrust',
-                        goodlifeSwap: 'GoodLife Glute Drive Machine or Barbell + Bench Pad',
-                        sets: 4,
-                        repRange: '8–12',
-                        rpe: '1 RIR • 1s Peak Hold',
-                        restSec: 30,
-                        supersetNote: 'Pair B (Glutes + Mid-Back) • 30s breath-catch → go to B2',
-                        cues: 'Tuck chin slightly, drive through heels to full lockout, and squeeze glutes hard for a full 1-second count at the top.'
-                    },
-                    {
-                        id: 'machine_row',
-                        order: 'B2',
-                        type: 'Non-Competing Superset • Mid-Back',
-                        name: 'Chest-Supported Machine Row',
-                        goodlifeSwap: 'Hammer Strength Iso-Lateral Row or Incline Bench Dumbbell Row',
-                        sets: 4,
-                        repRange: '8–12',
-                        rpe: '1 RIR • Chest Supported',
-                        restSec: 90,
-                        supersetNote: 'Finish Pair B • Rest 90s before next B1',
-                        cues: 'Chest support protects your lower back after RDLs & Hip Thrusts. Pull elbows back and protract shoulder blades fully at the stretch.'
+                        cues: 'Keep knees slightly bent with vertical shins, maintain a flat back, and lower slowly for a deep hamstring stretch.'
                     },
                     {
                         id: 'lying_hamstrings_curl',
-                        order: 'C1',
-                        type: 'Non-Competing Superset • Hamstrings',
+                        order: '3',
+                        type: 'Isolation • Hamstrings',
                         name: 'Lying Hamstrings Curl',
                         goodlifeSwap: 'Life Fitness Prone Lying Leg Curl Machine',
                         sets: 4,
                         repRange: '10–15',
-                        rpe: '0–1 RIR • Slow Eccentric',
-                        restSec: 20,
-                        supersetNote: 'Pair C (Hamstrings + Heavy Biceps) • 20s → go to C2',
-                        cues: 'Keep pelvis glued into the pad (no butt lifting). Control a 3-second lowering phase to maximize hamstring tension.'
+                        rpe: 'RPE 9',
+                        restSec: 75,
+                        cues: 'Keep your hips pressed into the pad and lower the weight smoothly to target the lower hamstrings.'
+                    },
+                    {
+                        id: 'machine_row',
+                        order: '4',
+                        type: 'Compound • Upper & Mid Back',
+                        name: 'Machine Row',
+                        goodlifeSwap: 'Hammer Strength Iso-Lateral Row or Incline Dumbbell Row',
+                        sets: 4,
+                        repRange: '5–10',
+                        rpe: 'RPE 8–9',
+                        restSec: 90,
+                        cues: 'Use chest support to spare your lower back and squeeze your shoulder blades together on every rep.'
                     },
                     {
                         id: 'close_grip_ez_bar_curl',
-                        order: 'C2',
-                        type: 'Non-Competing Superset • Biceps (Heavy Overload)',
+                        order: '5',
+                        type: 'Isolation • Biceps',
                         name: 'Close-Grip EZ-Bar Curl',
                         goodlifeSwap: 'Pre-Loaded EZ-Bar or Cable EZ-Bar Curl',
                         sets: 4,
-                        repRange: '8–12',
-                        rpe: '0–1 RIR • Strict',
+                        repRange: '5–10',
+                        rpe: 'RPE 8–9',
                         restSec: 75,
-                        supersetNote: 'Finish Pair C • Rest 75s before next C1',
-                        cues: 'Pin elbows at your sides and curl smoothly without lower-back swing. Primary heavy mechanical tension builder for biceps.'
+                        cues: 'Keep elbows tucked at your sides and curl smoothly without swinging your torso.'
                     },
                     {
-                        id: 'incline_db_curl',
-                        order: 'D1',
-                        type: 'Non-Competing Superset • Biceps (Stretch-Mediated)',
-                        name: 'Incline DB Curl or Bayesian Cable Curl',
-                        goodlifeSwap: '45° Incline Bench DB Curl or Behind-the-Back Low Cable Curl',
+                        id: 'hip_thrust',
+                        order: '6',
+                        type: 'Compound • Glutes',
+                        name: 'Barbell or Dumbbell Hip Thrust',
+                        goodlifeSwap: 'GoodLife Glute Drive Machine or Barbell + Bench Pad',
                         sets: 4,
                         repRange: '10–15',
-                        rpe: '0 RIR + Stretch Partials',
-                        restSec: 15,
-                        supersetNote: 'Pair D (Stretched Biceps + Upper Glutes) • 15s → go to D2',
-                        cues: 'Keeps elbows behind torso to load the biceps long head in a deep stretch. On Set 4, add 4–5 bottom-half partials after failure.'
-                    },
-                    {
-                        id: 'hip_abduction_glute',
-                        order: 'D2',
-                        type: 'Non-Competing Superset • Upper Glutes (Medius)',
-                        name: 'Seated Hip Abduction (Lean Forward)',
-                        goodlifeSwap: 'GoodLife Hip Abduction Machine or Cable Glute Kickback',
-                        sets: 3,
-                        repRange: '15–20',
-                        rpe: '0 RIR • Upper Glute Shelf',
-                        restSec: 75,
-                        supersetNote: 'Finish Pair D • Rest 75s (do 4th D1 set solo)',
-                        cues: 'Hold the front handles and hinge torso forward ~30° to maximize gluteus medius and upper glute recruitment. Pause at peak abduction.'
+                        rpe: 'RPE 8–9',
+                        restSec: 90,
+                        cues: 'Drive through your heels to full hip extension and pause briefly with a strong glute squeeze at the top.'
                     }
                 ]
             },
             {
                 id: 'push_b',
                 code: 'Day 3 • Push B',
-                name: 'Push B: Hypertrophy Quads, Upper Chest, Glutes & Arms',
+                name: 'Push B: Quads, Chest, Shoulders & Triceps',
                 shortName: 'Push B',
                 badgeColor: 'bg-amber-500',
-                focus: '11 Quad Sets • 8 Chest Sets • 3 Glute Sets • 4 Tricep Sets • 7 Delt Sets',
+                focus: 'Hack Squat • Incline Bench • Leg Ext • DB Fly • DB Shoulder Press • Overhead Ext',
                 exercises: [
                     {
                         id: 'hack_squat_b',
                         order: '1',
-                        type: 'Primary Compound • Quads',
-                        name: 'Hack Squat (Deep Hypertrophy)',
-                        goodlifeSwap: 'Linear Hack Squat, Pendulum/V-Squat, or Heel-Elevated Barbell Squat',
+                        type: 'Compound • Quadriceps',
+                        name: 'Hack Squat',
+                        goodlifeSwap: 'Linear Hack Squat, V-Squat, or 45° Leg Press',
                         sets: 4,
                         repRange: '10–15',
-                        rpe: '1–2 RIR • Straight Sets',
-                        restSec: 150,
-                        supersetNote: 'Straight sets • Rest 2.5 min',
-                        cues: 'High-rep quad growth driver. Control a 3s descent to full depth and drive smoothly without locking out knees completely.'
+                        rpe: 'RPE 8',
+                        restSec: 120,
+                        cues: 'Higher-rep quad focus—control the descent into deep knee flexion and drive steadily through your feet.'
                     },
                     {
                         id: 'barbell_incline_bench',
                         order: '2',
-                        type: 'Primary Compound • Upper Chest',
+                        type: 'Compound • Upper Chest & Front Delts',
                         name: 'Barbell Incline Bench Press',
-                        goodlifeSwap: '30° Incline Dumbbell Press or Hammer Strength Incline Press',
+                        goodlifeSwap: 'Incline Dumbbell Press or Hammer Strength Incline Press',
                         sets: 4,
-                        repRange: '8–12',
-                        rpe: '1–2 RIR • Straight Sets',
-                        restSec: 150,
-                        supersetNote: 'Straight sets • Rest 2.5 min',
-                        cues: '30° bench angle maximizes clavicular (upper) pec growth without front delts taking over. Touch upper chest with control.'
+                        repRange: '10–15',
+                        rpe: 'RPE 8',
+                        restSec: 120,
+                        cues: 'Lower under control to your upper chest and press smoothly without flaring your elbows excessively.'
                     },
                     {
                         id: 'leg_extension',
-                        order: 'B1',
-                        type: 'Non-Competing Superset • Quads (Rectus Femoris)',
-                        name: 'Reclined Seated Leg Extension',
-                        goodlifeSwap: 'Life Fitness Leg Extension (set backrest back 1–2 notches)',
+                        order: '3',
+                        type: 'Isolation • Quadriceps',
+                        name: 'Leg Extension',
+                        goodlifeSwap: 'Life Fitness Seated Leg Extension Machine',
                         sets: 4,
-                        repRange: '12–15',
-                        rpe: '0 RIR + Lengthened Partials',
-                        restSec: 20,
-                        supersetNote: 'Pair B (Quads + Chest Stretch) • 20s → go to B2',
-                        cues: 'Setting the seat back stretches the rectus femoris (which squats miss!). On Set 4, push 5 bottom-half partials after full reps fail.'
+                        repRange: '10–15',
+                        rpe: 'RPE 9',
+                        restSec: 75,
+                        cues: 'Extend fully to lock in a strong quad contraction at the top and lower with control.'
                     },
                     {
                         id: 'dumbbell_fly',
-                        order: 'B2',
-                        type: 'Non-Competing Superset • Chest (Deep Stretch)',
-                        name: 'Incline Dumbbell Flye or Low-to-High Cable Flye',
-                        goodlifeSwap: 'Low-to-High Dual Cable Flye or 30° Incline Dumbbell Flye',
+                        order: '4',
+                        type: 'Isolation • Chest',
+                        name: 'Dumbbell Fly',
+                        goodlifeSwap: 'Flat/Incline Dumbbell Fly or Pec Deck Machine',
                         sets: 4,
-                        repRange: '12–15',
-                        rpe: '0–1 RIR • Stretch Focus',
-                        restSec: 90,
-                        supersetNote: 'Finish Pair B • Rest 90s before next B1',
-                        cues: 'Maintain soft elbows and open wide into a deep pectoral stretch at the bottom of every rep. Huge upper-chest hypertrophy stimulus.'
-                    },
-                    {
-                        id: 'bulgarian_split_squat',
-                        order: 'C1',
-                        type: 'Non-Competing Superset • Quads & Glutes',
-                        name: 'Bulgarian Split Squat',
-                        goodlifeSwap: 'DB Split Squat (rear foot on bench) or Smith Machine Split Squat',
-                        sets: 3,
-                        repRange: '10–12 / leg',
-                        rpe: '1 RIR • Deep Stretch',
-                        restSec: 30,
-                        supersetNote: 'Pair C (Quads/Glutes + Shoulders) • 30s breath-catch → go to C2',
-                        cues: 'Slight forward torso lean hammers BOTH glutes and quads simultaneously through extreme hip & knee flexion. Elite lower-body builder.'
+                        repRange: '10–15',
+                        rpe: 'RPE 8–9',
+                        restSec: 75,
+                        cues: 'Keep a slight bend in your elbows, open wide for a controlled pec stretch, and bring weights together smoothly.'
                     },
                     {
                         id: 'dumbbell_shoulder_press',
-                        order: 'C2',
-                        type: 'Non-Competing Superset • Shoulders & Triceps',
-                        name: 'Seated Dumbbell Shoulder Press',
-                        goodlifeSwap: 'High-Incline (75°) DB Press or Life Fitness Shoulder Press Machine',
+                        order: '5',
+                        type: 'Compound • Shoulders & Triceps',
+                        name: 'Dumbbell Shoulder Press',
+                        goodlifeSwap: 'Seated Dumbbell Press or Shoulder Press Machine',
                         sets: 4,
-                        repRange: '10–15',
-                        rpe: '1 RIR • Controlled',
-                        restSec: 90,
-                        supersetNote: 'Finish Pair C • Rest 90s (do 4th C2 set solo)',
-                        cues: 'Keep elbows slightly forward (~30° in front of torso) for healthier shoulders and stronger front/lateral delt recruitment.'
-                    },
-                    {
-                        id: 'ez_skullcrusher_behind_head',
-                        order: 'D1',
-                        type: 'Non-Competing Superset • Triceps (Lengthened)',
-                        name: 'EZ-Bar Behind-the-Head Skullcrusher',
-                        goodlifeSwap: 'Flat/Decline EZ-Bar Skullcrusher or Dumbbell French Press',
-                        sets: 4,
-                        repRange: '10–15',
-                        rpe: '0–1 RIR • Deep Stretch',
-                        restSec: 15,
-                        supersetNote: 'Pair D (Triceps + Side Delts) • 15s → go to D2',
-                        cues: 'Angle upper arms slightly back behind your head (not straight up) to keep continuous stretched tension on the tricep long head.'
-                    },
-                    {
-                        id: 'dumbbell_lateral_raise_b',
-                        order: 'D2',
-                        type: 'Non-Competing Superset • Side Delts (Capped Shoulders)',
-                        name: 'Behind-the-Back Cable Lateral Raise',
-                        goodlifeSwap: 'Low-Pulley Single-Arm Cable Lateral Raise or DB Lateral Raise',
-                        sets: 3,
-                        repRange: '12–15',
-                        rpe: '0 RIR • Constant Tension',
+                        repRange: '15–20',
+                        rpe: 'RPE 8–9',
                         restSec: 75,
-                        supersetNote: 'Finish Pair D • Rest 75s (do 4th D1 set solo)',
-                        cues: 'Cable set at wrist height loads the lateral delt right in the stretched bottom position where dumbbells have zero tension.'
+                        cues: 'Brace your core, keep elbows slightly angled forward, and press smoothly overhead.'
+                    },
+                    {
+                        id: 'cable_overhead_tricep_ext',
+                        order: '6',
+                        type: 'Isolation • Triceps (Long Head)',
+                        name: 'Cable Rope Overhead Triceps Extension',
+                        goodlifeSwap: 'High/Low Pulley Rope Overhead Extension or DB Overhead Extension',
+                        sets: 4,
+                        repRange: '15–20',
+                        rpe: 'RPE 9',
+                        restSec: 60,
+                        cues: 'Keep elbows pointed forward/upward, let the rope stretch deeply behind your head, and extend cleanly.'
                     }
                 ]
             },
             {
                 id: 'pull_b',
                 code: 'Day 4 • Pull B',
-                name: 'Pull B: Glutes, Back, Hamstrings & Antagonist Arm Blitz',
+                name: 'Pull B: Back, Hamstrings, Biceps & Glutes',
                 shortName: 'Pull B',
                 badgeColor: 'bg-emerald-600',
-                focus: '8 Glute Sets • 8 Back Sets • 8 Hamstring Sets • 8 Bicep + 4 Tricep Sets',
+                focus: 'Assisted Pull Up • Good Morning • Barbell Row • Seated Curl • Hammer Curl • Lunge',
                 exercises: [
                     {
                         id: 'assisted_wide_pullup',
                         order: '1',
-                        type: 'Primary Compound • Lats',
+                        type: 'Compound • Lats & Upper Back',
                         name: 'Assisted Wide Grip Pull Up',
-                        goodlifeSwap: 'GoodLife Assisted Pull-Up Machine (or Bodyweight/Weighted Pull-Ups)',
+                        goodlifeSwap: 'GoodLife Assisted Pull-Up Machine or Wide Lat Pulldown',
                         sets: 4,
-                        repRange: '8–12',
-                        rpe: '1–2 RIR • Straight Sets',
+                        repRange: '10–15',
+                        rpe: 'RPE 8',
                         restSec: 120,
-                        supersetNote: 'Straight sets • Rest 2 min',
-                        cues: 'Assisted platform eliminates swinging so lats take 100% of the load. Pull chest toward bar and lower into a full dead-hang stretch.'
+                        cues: 'Pull your chest toward the bar using your lats and lower all the way into a full stretch.'
                     },
                     {
                         id: 'good_morning',
                         order: '2',
-                        type: 'Primary Compound • Glutes & Hamstrings',
-                        name: 'Good Morning or Glute-Biased 45° Back Ext',
-                        goodlifeSwap: 'Barbell Good Morning in Rack or Weighted 45° Hyperextension (rounded upper back)',
+                        type: 'Compound • Hamstrings, Glutes & Lower Back',
+                        name: 'Good Morning',
+                        goodlifeSwap: 'Barbell Good Morning in Rack or 45° Back Extension',
                         sets: 4,
                         repRange: '10–15',
-                        rpe: '1–2 RIR • Straight Sets',
+                        rpe: 'RPE 8',
                         restSec: 120,
-                        supersetNote: 'Straight sets • Rest 2 min',
-                        cues: 'Push hips back slowly for a deep glute & hamstring stretch. On the 45° bench, flare toes slightly outward and squeeze glutes hard.'
+                        cues: 'Hinge cleanly at the hips with a braced, neutral spine until you feel a strong hamstring stretch.'
                     },
                     {
                         id: 'bent_over_barbell_row',
-                        order: 'B1',
-                        type: 'Non-Competing Superset • Upper/Mid Back',
+                        order: '3',
+                        type: 'Compound • Back & Rear Delts',
                         name: 'Bent Over Barbell Row',
-                        goodlifeSwap: 'T-Bar Row, Pendlay Row, or Seated Cable Row',
+                        goodlifeSwap: 'Barbell Row, T-Bar Row, or Seated Cable Row',
                         sets: 4,
-                        repRange: '8–12',
-                        rpe: '1 RIR • Heavy Row',
-                        restSec: 30,
-                        supersetNote: 'Pair B (Upper Back + Seated Machine Hams) • 30s → go to B2',
-                        cues: 'Hinge to ~45°, brace core tightly, and drive elbows back toward hips. Paired with Seated Leg Curl so your lower back rests completely.'
+                        repRange: '10–15',
+                        rpe: 'RPE 8',
+                        restSec: 120,
+                        cues: 'Hinge to roughly 45°, brace your core, and row the bar toward your lower ribs.'
                     },
                     {
                         id: 'seated_leg_curl',
-                        order: 'B2',
-                        type: 'Non-Competing Superset • Hamstrings (Lengthened)',
+                        order: '4',
+                        type: 'Isolation • Hamstrings',
                         name: 'Seated Leg Curl',
-                        goodlifeSwap: 'Life Fitness Seated Leg Curl Machine (lock lap pad tight)',
+                        goodlifeSwap: 'Life Fitness Seated Leg Curl Machine',
                         sets: 4,
-                        repRange: '12–15',
-                        rpe: '0–1 RIR + Stretch Partials',
-                        restSec: 90,
-                        supersetNote: 'Finish Pair B • Rest 90s before next B1',
-                        cues: 'Maeo et al. (2021) proved Seated Leg Curls produce ~50% more hamstring hypertrophy than lying curls due to hip-flexed stretch.'
-                    },
-                    {
-                        id: 'walking_lunge',
-                        order: 'C1',
-                        type: 'Non-Competing Superset • Glutes & Quads',
-                        name: 'Long-Stride DB Walking Lunge',
-                        goodlifeSwap: 'GoodLife Turf Lane DB Lunges or Reverse Smith Machine Lunges',
-                        sets: 4,
-                        repRange: '20–24 steps',
-                        rpe: '1 RIR (10–12/leg)',
-                        restSec: 30,
-                        supersetNote: 'Pair C (Glutes/Quads + Brachialis/Arms) • 30s → go to C2',
-                        cues: 'Take longer strides with a slight forward lean to stretch the glute maximally at the bottom, driving up cleanly through the front heel.'
+                        repRange: '15–20',
+                        rpe: 'RPE 9',
+                        restSec: 75,
+                        cues: 'Lock the lap pad snug against your thighs and curl smoothly through the full range of motion.'
                     },
                     {
                         id: 'hammer_curl',
-                        order: 'C2',
-                        type: 'Non-Competing Superset • Biceps, Brachialis & Forearms',
-                        name: 'Dumbbell or Rope Hammer Curl',
-                        goodlifeSwap: 'Standing Dumbbell Hammer Curl or Cable Rope Hammer Curl',
+                        order: '5',
+                        type: 'Isolation • Biceps & Forearms',
+                        name: 'Hammer Curl',
+                        goodlifeSwap: 'Dumbbell Hammer Curl or Rope Cable Hammer Curl',
                         sets: 4,
                         repRange: '10–15',
-                        rpe: '0–1 RIR • Thick Arms',
+                        rpe: 'RPE 9',
+                        restSec: 60,
+                        cues: 'Keep palms facing each other (neutral grip) and control both the lift and descent.'
+                    },
+                    {
+                        id: 'walking_lunge',
+                        order: '6',
+                        type: 'Compound • Glutes, Hamstrings & Quads',
+                        name: 'Walking Lunge',
+                        goodlifeSwap: 'GoodLife Turf Lane DB Walking Lunges or Reverse Lunges',
+                        sets: 3,
+                        repRange: '20–30 steps',
+                        rpe: 'RPE 8–9',
                         restSec: 90,
-                        supersetNote: 'Finish Pair C • Rest 90s before next C1',
-                        cues: 'Neutral palms-facing grip builds the brachialis underneath your biceps and thickens the brachioradialis for wider-looking arms.'
-                    },
-                    {
-                        id: 'preacher_curl',
-                        order: 'D1',
-                        type: 'Antagonist Arm Blitz • Biceps',
-                        name: 'Machine or EZ-Bar Preacher Curl',
-                        goodlifeSwap: 'GoodLife Preacher Curl Bench or Life Fitness Arm Curl Machine',
-                        sets: 4,
-                        repRange: '10–15',
-                        rpe: '0 RIR • Peak Tension',
-                        restSec: 20,
-                        supersetNote: 'Pair D (Antagonist Bicep/Tricep Blitz!) • 20s → go to D2',
-                        cues: 'Zero momentum possible. Control all the way down (stop just shy of hyperextension) and squeeze hard. Reciprocal inhibition boosts D2.'
-                    },
-                    {
-                        id: 'cable_overhead_tricep_ext_b',
-                        order: 'D2',
-                        type: 'Antagonist Arm Blitz • Triceps (3rd Weekly Hit!)',
-                        name: 'Cable Overhead Rope Extension (Bonus Arm Blitz)',
-                        goodlifeSwap: 'Single-Arm Overhead Cable Extension or Cable Pushdown',
-                        sets: 4,
-                        repRange: '12–15',
-                        rpe: '0 RIR + Stretch Partials',
-                        restSec: 75,
-                        supersetNote: 'Finish Pair D • Rest 75s (Full weekend recovery follows!)',
-                        cues: 'Gives your triceps a 3rd weekly growth stimulus via an antagonist arm superset right before your weekend rest days. Massive arm pump!'
+                        cues: 'Take steady, controlled strides and drive smoothly through the front foot on each step.'
                     }
                 ]
             }
@@ -1030,8 +739,6 @@
         let unsubscribeSnapshot = null;
         let isToggling = false; // Prevent spam clicking
         let myChart = null; // Chart.js instance
-        let yearReviewChart = null; // Chart.js instance for Year in Review
-        let selectedReviewYear = new Date().getFullYear().toString();
 
         // Fitness State
         let activeWorkoutId = 'push_a';
@@ -1063,11 +770,9 @@
         const tabCalendar = document.getElementById('tabCalendar');
         const tabFitness = document.getElementById('tabFitness');
         const tabReports = document.getElementById('tabReports');
-        const tabYearReview = document.getElementById('tabYearReview');
         const calendarView = document.getElementById('calendarView');
         const fitnessView = document.getElementById('fitnessView');
         const reportsView = document.getElementById('reportsView');
-        const yearReviewView = document.getElementById('yearReviewView');
         const legendContainer = document.getElementById('legendContainer');
         
         // Modal
@@ -1107,15 +812,6 @@
                 tabCalendar.addEventListener('click', () => switchTab('calendar'));
                 tabFitness.addEventListener('click', () => switchTab('fitness'));
                 tabReports.addEventListener('click', () => switchTab('reports'));
-                tabYearReview.addEventListener('click', () => switchTab('yearReview'));
-
-                const yearSelectorEl = document.getElementById('yearReviewSelector');
-                if (yearSelectorEl) {
-                    yearSelectorEl.addEventListener('change', (e) => {
-                        selectedReviewYear = e.target.value;
-                        renderYearReviewUI();
-                    });
-                }
 
                 // Fitness listeners
                 document.getElementById('completeWorkoutBtn').addEventListener('click', completeCurrentWorkout);
@@ -1340,8 +1036,7 @@
             const tabs = {
                 calendar: tabCalendar,
                 fitness: tabFitness,
-                reports: tabReports,
-                yearReview: tabYearReview
+                reports: tabReports
             };
 
             Object.keys(tabs).forEach(key => {
@@ -1359,14 +1054,11 @@
             monthNav.classList.toggle('hidden', tab !== 'calendar');
             fitnessView.classList.toggle('hidden', tab !== 'fitness');
             reportsView.classList.toggle('hidden', tab !== 'reports');
-            yearReviewView.classList.toggle('hidden', tab !== 'yearReview');
 
             if (tab === 'reports') {
                 loadReportsData();
             } else if (tab === 'fitness') {
                 renderFitnessUI();
-            } else if (tab === 'yearReview') {
-                renderYearReviewUI();
             }
         }
 
@@ -1417,9 +1109,6 @@
                 renderFitnessUI();
                 if (!reportsView.classList.contains('hidden')) {
                     renderFitnessReportsUI();
-                }
-                if (!yearReviewView.classList.contains('hidden')) {
-                    renderYearReviewUI();
                 }
             }, (err) => {
                 console.warn("Workout history sync error:", err);
@@ -1517,7 +1206,7 @@
                 const lastW = WORKOUT_CYCLE.find(w => w.id === fitnessState.lastWorkoutId);
                 lastTextEl.textContent = `Last completed: ${lastW ? lastW.shortName : fitnessState.lastWorkoutId} on ${fitnessState.lastWorkoutDate}`;
             } else {
-                lastTextEl.textContent = 'Start with Push A to begin your high-volume 4-day cycle';
+                lastTextEl.textContent = 'Start with Push A to begin your 4-day Push-Pull cycle';
             }
 
             // Render 4-Workout Cycle Selector Cards
@@ -1551,8 +1240,6 @@
             // Render Exercises & Interactive Set Rows
             exercisesContainer.innerHTML = activeWorkout.exercises.map(ex => {
                 const savedSets = (fitnessState.exerciseLogs[ex.id] && fitnessState.exerciseLogs[ex.id].sets) || [];
-                const isSuperset = /^[BCD][12]$/.test(ex.order);
-                const isAntagonistArm = ex.type.toLowerCase().includes('antagonist');
 
                 // Pull historical logs for this specific exercise
                 const pastLogs = getExerciseHistoryEntries(ex.id);
@@ -1618,24 +1305,16 @@
                     `;
                 }
 
-                const borderClass = isAntagonistArm
-                    ? 'border-l-4 border-l-rose-500 border-slate-200'
-                    : (isSuperset ? 'border-l-4 border-l-purple-500 border-slate-200' : 'border-slate-200');
-                const orderBadgeClass = isAntagonistArm
-                    ? 'bg-rose-100 text-rose-800'
-                    : (isSuperset ? 'bg-purple-100 text-purple-800' : 'bg-slate-900 text-white');
-
                 return `
-                    <div class="bg-white rounded-2xl shadow-sm border ${borderClass} p-5">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2 py-0.5 text-xs font-extrabold rounded ${orderBadgeClass}">${ex.order}</span>
+                                    <span class="px-2 py-0.5 text-xs font-extrabold rounded bg-slate-900 text-white">${ex.order}</span>
                                     <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">${ex.type}</span>
                                     <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700">${ex.sets} Sets × ${ex.repRange} • ${ex.rpe}</span>
                                 </div>
                                 <h4 class="text-base sm:text-lg font-bold text-slate-800 mt-1">${ex.name}</h4>
-                                ${ex.supersetNote ? `<div class="text-[11px] font-semibold mt-0.5 ${isSuperset ? 'text-purple-700' : 'text-slate-500'}">⏱️ ${ex.supersetNote}</div>` : ''}
                             </div>
                             <div class="text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 shrink-0 max-w-xs">
                                 <span class="font-semibold text-slate-700">GoodLife Alt:</span> ${ex.goodlifeSwap}
@@ -1788,318 +1467,6 @@
             }
         }
 
-        // --- Year in Review Logic & 200-Day Forecast ---
-        function calculateSessionMetrics(session) {
-            let totalReps = 0;
-            let totalWeight = 0;
-            let totalSets = 0;
-            let exercisesLogged = 0;
-
-            (session.exercises || []).forEach(ex => {
-                let exHasData = false;
-                (ex.sets || []).forEach(s => {
-                    const reps = parseFloat(s.reps);
-                    const weight = parseFloat(s.weight);
-                    const validReps = !isNaN(reps) && reps > 0 ? reps : 0;
-                    const validWeight = !isNaN(weight) && weight > 0 ? weight : 0;
-
-                    if (validReps > 0 || validWeight > 0) {
-                        exHasData = true;
-                        totalSets++;
-                        totalReps += validReps;
-                        totalWeight += validWeight * validReps;
-                    }
-                });
-                if (exHasData) exercisesLogged++;
-            });
-
-            return {
-                totalReps: Math.round(totalReps),
-                totalWeight: Math.round(totalWeight),
-                totalSets,
-                exercisesLogged
-            };
-        }
-
-        function getFunWeightComparison(totalLbs) {
-            if (totalLbs <= 0) return '<span>🚀</span> Log a workout with weights & reps to see your annual tonnage comparison!';
-            const pickupTrucks = (totalLbs / 5000).toFixed(1);
-            const elephants = (totalLbs / 13000).toFixed(1);
-            const boeing737s = (totalLbs / 90000).toFixed(1);
-
-            if (totalLbs >= 270000) {
-                return `<span>✈️</span> That's roughly equal to lifting <strong>${boeing737s} Boeing 737s</strong> (or ~${Number(pickupTrucks).toLocaleString()} pickup trucks) in a year!`;
-            } else if (totalLbs >= 39000) {
-                return `<span>🐘</span> That's roughly equal to lifting <strong>${elephants} full-grown elephants</strong> (or ~${pickupTrucks} pickup trucks) in a year!`;
-            }
-            return `<span>🛻</span> That's roughly equal to lifting <strong>${pickupTrucks} pickup trucks</strong> in a year!`;
-        }
-
-        function renderYearReviewUI() {
-            const yearSelector = document.getElementById('yearReviewSelector');
-            if (!yearSelector) return;
-
-            // Populate available years dynamically
-            const currentYr = new Date().getFullYear().toString();
-            const yearsSet = new Set([currentYr]);
-            fitnessState.workoutHistory.forEach(s => {
-                if (s.date && s.date.length >= 4) {
-                    yearsSet.add(s.date.substring(0, 4));
-                }
-            });
-            const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
-
-            if (selectedReviewYear !== 'all' && !yearsSet.has(selectedReviewYear)) {
-                selectedReviewYear = currentYr;
-            }
-
-            yearSelector.innerHTML = sortedYears.map(y =>
-                `<option value="${y}" ${selectedReviewYear === y ? 'selected' : ''}>${y}</option>`
-            ).join('') + `<option value="all" ${selectedReviewYear === 'all' ? 'selected' : ''}>All Time</option>`;
-
-            document.getElementById('yearReviewHeading').textContent =
-                selectedReviewYear === 'all' ? 'All-Time Year in Review' : `${selectedReviewYear} Year in Review`;
-
-            // Filter sessions for selected period
-            const filteredSessions = fitnessState.workoutHistory.filter(s => {
-                if (selectedReviewYear === 'all') return true;
-                return s.date && s.date.startsWith(selectedReviewYear);
-            });
-
-            // Calculate per-session and aggregate metrics
-            const enrichedSessions = filteredSessions.map(session => {
-                const metrics = calculateSessionMetrics(session);
-                return { ...session, ...metrics };
-            });
-
-            const workoutCount = enrichedSessions.length;
-            const totalReps = enrichedSessions.reduce((sum, s) => sum + s.totalReps, 0);
-            const totalWeight = enrichedSessions.reduce((sum, s) => sum + s.totalWeight, 0);
-            const totalSets = enrichedSessions.reduce((sum, s) => sum + s.totalSets, 0);
-
-            const avgRepsPerWorkout = workoutCount > 0 ? totalReps / workoutCount : 0;
-            const avgWeightPerWorkout = workoutCount > 0 ? totalWeight / workoutCount : 0;
-
-            // 200-Day Annual Forecast
-            const TARGET_DAYS = 200;
-            const forecastReps200 = Math.round(avgRepsPerWorkout * TARGET_DAYS);
-            const forecastWeight200 = Math.round(avgWeightPerWorkout * TARGET_DAYS);
-            const forecastTons200 = (forecastWeight200 / 2000).toFixed(1);
-            const totalTons = (totalWeight / 2000).toFixed(1);
-
-            // Update Hero Goal Bar
-            const goalPct = Math.min(100, Math.round((workoutCount / TARGET_DAYS) * 100));
-            document.getElementById('yrGoalProgressText').textContent = `${workoutCount} / ${TARGET_DAYS} workouts (${goalPct}%)`;
-            document.getElementById('yrGoalProgressBar').style.width = `${goalPct}%`;
-
-            // Update Top Summary Cards
-            document.getElementById('yrTotalWorkouts').textContent = workoutCount.toLocaleString();
-            document.getElementById('yrTotalSetsText').textContent = `${totalSets.toLocaleString()} total working sets logged`;
-
-            document.getElementById('yrTotalReps').textContent = totalReps.toLocaleString();
-            document.getElementById('yrAvgRepsText').textContent = `Avg: ${Math.round(avgRepsPerWorkout).toLocaleString()} reps / workout`;
-
-            document.getElementById('yrTotalWeight').innerHTML = `${totalWeight.toLocaleString()} <span class="text-base font-bold text-slate-400">lbs</span>`;
-            document.getElementById('yrAvgWeightText').textContent = `Avg: ${Math.round(avgWeightPerWorkout).toLocaleString()} lbs / workout (${totalTons} tons total)`;
-
-            // Update 200-Day Forecast Cards
-            document.getElementById('yrForecastWeight').textContent = forecastWeight200.toLocaleString();
-            document.getElementById('yrForecastTons').textContent = `${forecastTons200} tons`;
-            document.getElementById('yrForecastWeightFormula').textContent =
-                `${Math.round(avgWeightPerWorkout).toLocaleString()} avg lbs/workout × ${TARGET_DAYS} days`;
-            document.getElementById('yrForecastFunComparison').innerHTML = getFunWeightComparison(forecastWeight200);
-
-            document.getElementById('yrForecastReps').textContent = forecastReps200.toLocaleString();
-            document.getElementById('yrForecastRepsFormula').textContent =
-                `${Math.round(avgRepsPerWorkout).toLocaleString()} avg reps/workout × ${TARGET_DAYS} days`;
-            document.getElementById('yrForecastRepsPace').innerHTML = workoutCount > 0
-                ? `<span>⚡</span> At your current output, hitting 200 days (~3.8/wk) adds <strong>${Math.max(0, forecastReps200 - totalReps).toLocaleString()}</strong> more reps this year.`
-                : `<span>⚡</span> Log a workout in the Fitness tab to unlock your personalized 200-day forecast.`;
-
-            // Update Split Averages Card
-            const splitContainer = document.getElementById('yrSplitAverages');
-            const splitStats = {};
-            WORKOUT_CYCLE.forEach(w => {
-                splitStats[w.id] = { name: w.shortName, code: w.code, badgeColor: w.badgeColor, count: 0, reps: 0, weight: 0 };
-            });
-
-            enrichedSessions.forEach(s => {
-                if (!splitStats[s.workoutId]) {
-                    splitStats[s.workoutId] = {
-                        name: s.workoutName || s.workoutId,
-                        code: s.workoutCode || 'Workout',
-                        badgeColor: 'bg-slate-600',
-                        count: 0,
-                        reps: 0,
-                        weight: 0
-                    };
-                }
-                splitStats[s.workoutId].count++;
-                splitStats[s.workoutId].reps += s.totalReps;
-                splitStats[s.workoutId].weight += s.totalWeight;
-            });
-
-            splitContainer.innerHTML = Object.values(splitStats).map(st => {
-                const avgR = st.count > 0 ? Math.round(st.reps / st.count) : 0;
-                const avgW = st.count > 0 ? Math.round(st.weight / st.count) : 0;
-                return `
-                    <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50">
-                        <div class="flex justify-between items-center mb-2">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full ${st.badgeColor}"></span>
-                                <span class="text-sm font-bold text-slate-800">${st.name}</span>
-                            </div>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${st.count} logged</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div class="bg-white rounded-lg p-2 border border-slate-100">
-                                <div class="text-[10px] font-semibold uppercase text-slate-400">Avg Reps</div>
-                                <div class="font-extrabold text-blue-600 text-sm">${avgR.toLocaleString()}</div>
-                            </div>
-                            <div class="bg-white rounded-lg p-2 border border-slate-100">
-                                <div class="text-[10px] font-semibold uppercase text-slate-400">Avg Weight</div>
-                                <div class="font-extrabold text-emerald-600 text-sm">${avgW.toLocaleString()} <span class="text-[10px] font-normal text-slate-400">lbs</span></div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Update Per-Workout Breakdown List
-            document.getElementById('yrSessionCountBadge').textContent = `${workoutCount} Session${workoutCount !== 1 ? 's' : ''}`;
-            const breakdownList = document.getElementById('yrWorkoutBreakdownList');
-
-            if (enrichedSessions.length === 0) {
-                breakdownList.innerHTML = `
-                    <div class="text-center py-10 text-slate-400 text-sm">
-                        No workouts recorded for this period yet.<br>
-                        Head to the <strong>🏋️ Fitness</strong> tab, enter your weights & reps, and tap <strong>Finish & Log Exercise</strong>.
-                    </div>
-                `;
-            } else {
-                const maxSessionWeight = Math.max(...enrichedSessions.map(s => s.totalWeight), 1);
-
-                breakdownList.innerHTML = enrichedSessions.map(s => {
-                    const workoutMeta = WORKOUT_CYCLE.find(w => w.id === s.workoutId);
-                    const badgeColor = workoutMeta ? workoutMeta.badgeColor : 'bg-slate-600';
-                    const barPct = Math.round((s.totalWeight / maxSessionWeight) * 100);
-                    return `
-                        <div class="p-4 rounded-xl border border-slate-100 bg-slate-50/80 hover:bg-slate-50 transition-colors">
-                            <div class="flex flex-wrap justify-between items-center gap-2 mb-2.5">
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2.5 py-0.5 text-xs font-bold rounded-full text-white ${badgeColor}">${s.workoutName || s.workoutId}</span>
-                                    <span class="text-xs font-semibold text-slate-500">${s.date}</span>
-                                </div>
-                                <span class="text-[11px] font-semibold text-slate-400">${s.exercisesLogged} exercises • ${s.totalSets} sets</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3 mb-2.5">
-                                <div class="bg-white rounded-lg px-3 py-2 border border-slate-200/70 flex items-center justify-between">
-                                    <span class="text-xs text-slate-500 font-medium">Reps Done</span>
-                                    <span class="text-base font-extrabold text-blue-600">${s.totalReps.toLocaleString()}</span>
-                                </div>
-                                <div class="bg-white rounded-lg px-3 py-2 border border-slate-200/70 flex items-center justify-between">
-                                    <span class="text-xs text-slate-500 font-medium">Weight Moved</span>
-                                    <span class="text-base font-extrabold text-emerald-600">${s.totalWeight.toLocaleString()} <span class="text-[11px] font-semibold text-slate-400">lbs</span></span>
-                                </div>
-                            </div>
-                            <div class="w-full bg-slate-200/80 rounded-full h-1.5 overflow-hidden">
-                                <div class="bg-gradient-to-r from-emerald-500 to-blue-500 h-1.5 rounded-full" style="width: ${barPct}%"></div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            // Render Chronological Dual-Axis Chart
-            renderYearReviewChart(enrichedSessions);
-        }
-
-        function renderYearReviewChart(enrichedSessions) {
-            const canvas = document.getElementById('yearReviewChart');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-
-            if (yearReviewChart) {
-                yearReviewChart.destroy();
-                yearReviewChart = null;
-            }
-
-            if (enrichedSessions.length === 0) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                ctx.font = '14px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillText('Log workouts to chart your weight moved and reps per session.', canvas.width / 2, canvas.height / 2);
-                return;
-            }
-
-            // Reverse so chart runs left-to-right chronologically
-            const chronological = [...enrichedSessions].reverse();
-            const labels = chronological.map(s => {
-                const parts = (s.date || '').split('-');
-                const shortDate = parts.length === 3 ? `${parts[1]}/${parts[2]}` : s.date;
-                return `${shortDate} (${s.workoutName || s.workoutId})`;
-            });
-            const weightPoints = chronological.map(s => s.totalWeight);
-            const repsPoints = chronological.map(s => s.totalReps);
-
-            yearReviewChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels,
-                    datasets: [
-                        {
-                            type: 'bar',
-                            label: 'Weight Moved (lbs)',
-                            data: weightPoints,
-                            backgroundColor: 'rgba(16, 185, 129, 0.75)',
-                            borderColor: '#059669',
-                            borderWidth: 1,
-                            borderRadius: 6,
-                            yAxisID: 'y'
-                        },
-                        {
-                            type: 'line',
-                            label: 'Reps Done',
-                            data: repsPoints,
-                            borderColor: '#3b82f6',
-                            backgroundColor: '#3b82f6',
-                            borderWidth: 2.5,
-                            pointRadius: 4,
-                            tension: 0.3,
-                            yAxisID: 'y1'
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
-                    scales: {
-                        y: {
-                            type: 'linear',
-                            position: 'left',
-                            beginAtZero: true,
-                            title: { display: true, text: 'Total Weight Moved (lbs)' }
-                        },
-                        y1: {
-                            type: 'linear',
-                            position: 'right',
-                            beginAtZero: true,
-                            title: { display: true, text: 'Total Reps' },
-                            grid: { drawOnChartArea: false }
-                        },
-                        x: {
-                            grid: { display: false }
-                        }
-                    },
-                    plugins: {
-                        legend: { position: 'bottom' }
-                    }
-                }
-            });
-        }
-
         function startRestTimer(seconds) {
             if (restTimerInterval) clearInterval(restTimerInterval);
             restSecondsRemaining = seconds;
@@ -2108,7 +1475,7 @@
             const stopBtn = document.getElementById('stopTimerBtn');
 
             stopBtn.classList.remove('hidden');
-            badge.textContent = seconds <= 30 ? 'Transition...' : 'Resting...';
+            badge.textContent = 'Resting...';
             badge.className = 'text-xs font-bold text-orange-500 animate-pulse';
 
             const updateClock = () => {
